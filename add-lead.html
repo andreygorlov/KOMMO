@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הוספת ליד חדש - Kommo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .company-field {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .company-field.show {
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .message {
+            display: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.success a {
+            color: #155724;
+            text-decoration: underline;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .message.success a:hover {
+            color: #0d3e13;
+            text-decoration: none;
+        }
+
+        .message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .step {
+            margin-bottom: 30px;
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .search-results {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .contact-found {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .contact-found h3 {
+            margin-bottom: 10px;
+            color: #155724;
+        }
+
+        .leads-list {
+            margin: 20px 0;
+        }
+
+        .leads-list h4 {
+            margin-bottom: 10px;
+        }
+
+        .select-group {
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .lead-link {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 15px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .lead-link:hover {
+            background: #0056b3;
+        }
+
+        .action-buttons {
+            margin-top: 20px;
+        }
+
+        .select-action {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            border: 2px solid #dee2e6;
+        }
+
+        .create-lead-btn {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .create-lead-btn:hover {
+            background: #218838;
+        }
+
+        .no-contact {
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            color: #856404;
+        }
+
+        input[readonly] {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        .back-btn {
+            padding: 12px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>➕ הוספת ליד חדש ל-Kommo</h1>
+        
+        <!-- שלב 1: חיפוש לפי מספר טלפון -->
+        <div id="searchStep" class="step">
+            <div class="form-group">
+                <label for="searchPhone">מספר טלפון לחיפוש *</label>
+                <input type="tel" id="searchPhone" name="searchPhone" required placeholder="050-1234567" 
+                       title="מספר טלפון תקין: 050-1234567 (מינימום 10 ספרות)">
+            </div>
+            <button type="button" id="searchBtn" class="search-btn">🔍 חפש</button>
+            <div id="searchResults" class="search-results" style="display: none;"></div>
+        </div>
+        
+        <!-- שלב 2: טופס הוספת ליד -->
+        <form id="leadForm" style="display: none;">
+            <button type="button" id="backBtn" class="back-btn-top" onclick="goBackToSearch()">← חזור לחיפוש</button>
+            <div class="form-group">
+                <label for="pipeline">Pipeline *</label>
+                <select id="pipeline" name="pipeline" required>
+                    <option value="">טוען pipelines...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="status">שלב (Status) *</label>
+                <select id="status" name="status" required disabled>
+                    <option value="">בחר pipeline קודם</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="contactName">שם איש קשר *</label>
+                <input type="text" id="contactName" name="contactName" required placeholder="לדוגמה: יוחנן כהן">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">מספר טלפון *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="050-1234567" readonly maxlength="15">
+            </div>
+
+            <div class="form-group">
+                <label for="email">אימייל</label>
+                <input type="email" id="email" name="email" placeholder="example@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="clientType">סוג לקוח *</label>
+                <select id="clientType" name="clientType" required>
+                    <option value="">טוען אפשרויות...</option>
+                </select>
+            </div>
+
+            <div class="form-group company-field" id="companyField">
+                <label for="companyName">שם חברה *</label>
+                <input type="text" id="companyName" name="companyName" placeholder="שם החברה">
+            </div>
+
+            <div class="form-group">
+                <label for="note">הערה (Note)</label>
+                <textarea id="note" name="note" rows="4" placeholder="הערה שתתווסף לליד" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; font-size: 14px; resize: vertical;"></textarea>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px;">שולח...</p>
+            </div>
+
+            <div class="message" id="message"></div>
+
+            <button type="submit" id="submitBtn">הוסף ליד</button>
+        </form>
+    </div>
+
+    <script>
+        // הגדרות API - משתמש ב-proxy מקומי
+        const API_BASE = '/api/kommo';
+
+        // אלמנטים
+        const searchStep = document.getElementById('searchStep');
+        const searchPhoneInput = document.getElementById('searchPhone');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchResults = document.getElementById('searchResults');
+        const leadForm = document.getElementById('leadForm');
+        const pipelineSelect = document.getElementById('pipeline');
+        const statusSelect = document.getElementById('status');
+        const clientTypeSelect = document.getElementById('clientType');
+        const companyField = document.getElementById('companyField');
+        const companyNameInput = document.getElementById('companyName');
+        const form = document.getElementById('leadForm');
+        const loading = document.getElementById('loading');
+        const message = document.getElementById('message');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // משתנים גלובליים
+        let foundContact = null;
+        let selectedPipelineFieldEnumId = null;
+        let lastSearchResultsHTML = null; // שמירת HTML של תוצאות החיפוש האחרונות
+        
+        // ID של שדות מותאמים
+        const CLIENT_TYPE_FIELD_ID = 2083806;
+        const PIPELINE_FIELD_ID = 2094550;
+        
+        // מפה של pipeline field enum IDs לשמות
+        const PIPELINE_FIELD_NAMES = {
+            1374938: 'הנהלת חשבונות',
+            1374940: 'גרפיקה',
+            1374942: 'שירות לקוחות'
+        };
+        
+        // מפה של pipeline names ל-enum IDs של השדה המותאם
+        let pipelineFieldEnumMap = {};
+        
+        // מפה של enum IDs ל-pipeline IDs
+        let enumIdToPipelineIdMap = {};
+        
+        // פונקציה לנרמול מספר טלפון לפורמט אחיד
+        function normalizePhone(phone) {
+            if (!phone) return '';
+            // הסרת כל התווים המיוחדים
+            let normalized = phone.toString().replace(/[\s\-\(\)\+]/g, '');
+            // הסרת קידומת 972 והחלפה ב-0
+            if (normalized.startsWith('972')) {
+                normalized = '0' + normalized.substring(3);
+            }
+            // אם מתחיל ב-0, נשאר ככה
+            // אם לא מתחיל ב-0, מוסיף 0
+            if (normalized && !normalized.startsWith('0')) {
+                normalized = '0' + normalized;
+            }
+            return normalized;
+        }
+        
+        // חיפוש כל אנשי הקשר עם אותו מספר טלפון
+        async function findAllContactsByPhone(phone) {
+            const normalizedPhone = normalizePhone(phone);
+            const searchVariants = [
+                normalizedPhone,
+                normalizedPhone.substring(1),
+                '972' + normalizedPhone.substring(1),
+                '+' + '972' + normalizedPhone.substring(1),
+                phone
+            ];
+            
+            let allContacts = [];
+            for (const searchVariant of searchVariants) {
+                try {
+                    const response = await fetch(`${API_BASE}/contacts?query=${encodeURIComponent(searchVariant)}&limit=250`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        const foundContacts = data._embedded?.contacts || [];
+                        foundContacts.forEach(c => {
+                            if (!allContacts.find(existing => existing.id === c.id)) {
+                                allContacts.push(c);
+                            }
+                        });
+                    }
+                } catch (error) {
+                    // שגיאה בחיפוש - ממשיך
+                }
+            }
+            
+            // סינון רק אנשי קשר עם אותו מספר טלפון בדיוק
+            // וגם סינון אנשי קשר שמסומנים כנמחקים/מאוחדים
+            const matchingContacts = [];
+            for (const contact of allContacts) {
+                // דילוג על אנשי קשר שמסומנים כנמחקים/מאוחדים
+                if (contact.name && contact.name.includes('[נמחק - אוחד]')) {
+                    console.log(`⏭️ דילוג על איש קשר ${contact.id} - מסומן כנמחק`);
+                    continue;
+                }
+                
+                const allPhoneFields = contact.custom_fields_values?.filter(f => 
+                    f.field_code === 'PHONE' || f.field_code === 'PHONE_MOBILE' || f.field_code === 'PHONE_WORK'
+                ) || [];
+                
+                // בדיקה אם יש טלפונים - אם אין, דילוג (אולי זה איש קשר שנמחק)
+                if (allPhoneFields.length === 0 || allPhoneFields.every(f => !f.values || f.values.length === 0)) {
+                    console.log(`⏭️ דילוג על איש קשר ${contact.id} - אין טלפונים`);
+                    continue;
+                }
+                
+                for (const phoneField of allPhoneFields) {
+                    const phoneValues = phoneField.values || [];
+                    for (const p of phoneValues) {
+                        const contactPhoneNormalized = normalizePhone(p.value);
+                        if (contactPhoneNormalized === normalizedPhone) {
+                            matchingContacts.push(contact);
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            return matchingContacts;
+        }
+        
+        // חיפוש לידים של איש קשר
+        async function findLeadsByContact(contactId) {
+            try {
+                // קבלת איש הקשר עם with=leads - זה יחזיר את הלידים ב-_embedded.leads
+                const contactResponse = await fetch(`${API_BASE}/contacts/${contactId}?with=leads`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (contactResponse.ok) {
+                    const contactData = await contactResponse.json();
+                    
+                    // בדיקה 1: _embedded.leads (הדרך הנכונה לפי התיעוד)
+                    if (contactData._embedded?.leads && contactData._embedded.leads.length > 0) {
+                        return contactData._embedded.leads;
+                    }
+                    
+                    // בדיקה 2: linked_leads_id (אובייקט עם מפתחות של lead IDs)
+                    if (contactData.linked_leads_id && typeof contactData.linked_leads_id === 'object') {
+                        const leadIds = Object.keys(contactData.linked_leads_id);
+                        const leads = [];
+                        
+                        for (const leadId of leadIds) {
+                            try {
+                                const leadResponse = await fetch(`${API_BASE}/leads/${leadId}`, {
+                                    method: 'GET',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    }
+                                });
+                                
+                                if (leadResponse.ok) {
+                                    const leadData = await leadResponse.json();
+                                    leads.push(leadData);
+                                }
+                            } catch (error) {
+                                // דילוג על ליד שלא ניתן לקבל
+                            }
+                        }
+                        
+                        return leads;
+                    }
+                }
+            } catch (error) {
+                // שגיאה בחיפוש לידים
+            }
+            
+            return [];
+        }
+        
+        // הצגת תוצאות חיפוש
+        async function displaySearchResults(contacts) {
+            if (!contacts || contacts.length === 0) {
+                const noContactHTML = '<div class="no-contact">❌ לא נמצא איש קשר - ניתן למלא פרטים חדשים</div>';
+                searchResults.innerHTML = noContactHTML;
+                searchStep.style.display = 'block';
+                leadForm.style.display = 'block';
+                // מילוי אוטומטי של מספר טלפון (readonly)
+                document.getElementById('phone').value = searchPhoneInput.value;
+                document.getElementById('phone').readOnly = true;
+                // שמירת HTML
+                lastSearchResultsHTML = noContactHTML;
+                return;
+            }
+            
+            // בדיקה אם יש 2+ אנשי קשר עם אותו וואטסאפ
+            if (contacts.length > 1) {
+                // חלוקה לפי וואטסאפ
+                const contactsBySelect = {};
+                contacts.forEach(contact => {
+                    const pipelineField = contact.custom_fields_values?.find(f => f.field_id === PIPELINE_FIELD_ID);
+                    const contactPipelineEnumId = pipelineField?.values?.[0]?.enum_id;
+                    
+                    if (contactPipelineEnumId) {
+                        if (!contactsBySelect[contactPipelineEnumId]) {
+                            contactsBySelect[contactPipelineEnumId] = [];
+                        }
+                        contactsBySelect[contactPipelineEnumId].push(contact);
+                    }
+                });
+                
+                // בדיקה אם יש וואטסאפ עם 2+ אנשי קשר
+                let needsSelection = false;
+                let selectEnumIdWithDuplicates = null;
+                
+                for (const [enumId, contactsList] of Object.entries(contactsBySelect)) {
+                    if (contactsList.length >= 2) {
+                        needsSelection = true;
+                        selectEnumIdWithDuplicates = enumId;
+                        break;
+                    }
+                }
+                
+                // אם יש 2+ אנשי קשר עם אותו וואטסאפ, צריך לבחור
+                if (needsSelection && selectEnumIdWithDuplicates) {
+                    const duplicateContacts = contactsBySelect[selectEnumIdWithDuplicates];
+                    window.duplicateContactsForMerge = duplicateContacts; // שמירה גלובלית לאיחוד
+                    const selectName = PIPELINE_FIELD_NAMES[selectEnumIdWithDuplicates] || `SELECT ${selectEnumIdWithDuplicates}`;
+                    
+                    let html = `<div class="contact-found">
+                        <h3>⚠️ נמצאו ${duplicateContacts.length} אנשי קשר זהים עם מספר טלפון: ${searchPhoneInput.value}</h3>
+                        <p style="margin: 15px 0; color: #856404;">כולם עם אותו וואטסאפ (${selectName}) - אנא בחר איש קשר אחד להמשך:</p>
+                        <div class="contacts-selection" style="margin-top: 20px;">`;
+                    
+                    duplicateContacts.forEach((contact) => {
+                        const contactName = contact.name || 'ללא שם';
+                        const contactId = contact.id;
+                        const emailField = contact.custom_fields_values?.find(f => f.field_code === 'EMAIL');
+                        const email = emailField?.values?.[0]?.value || 'ללא אימייל';
+                        const pipelineField = contact.custom_fields_values?.find(f => f.field_id === PIPELINE_FIELD_ID);
+                        const pipelineValue = pipelineField?.values?.[0]?.value || 'לא מוגדר';
+                        
+                        html += `<div class="contact-option" data-contact-id="${contactId}" style="padding: 15px; margin: 10px 0; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.2s; background: white; user-select: none;" 
+                            onmouseover="if(!this.classList.contains('selected')) { this.style.borderColor='#667eea'; this.style.background='#f8f9fa'; }" 
+                            onmouseout="if(!this.classList.contains('selected')) { this.style.borderColor='#dee2e6'; this.style.background='white'; }">
+                            <strong style="font-size: 16px; color: #333;">${contactName}</strong> (ID: ${contactId})<br>
+                            <small style="color: #666;">📧 ${email}</small><br>
+                            <small style="color: #666;">📋 וואטסאפ: ${pipelineValue}</small>
+                        </div>`;
+                    });
+                    
+                    html += `<div id="continueBtnContainer" style="display: none; margin-top: 20px; text-align: center;">
+                        <button type="button" id="continueBtn" class="continue-btn" style="padding: 12px 30px; background: #28a745; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-left: 10px;">
+                            המשך עם איש הקשר שנבחר →
+                        </button>
+                        <button type="button" id="mergeBtn" class="merge-btn" style="padding: 12px 30px; background: #ffc107; color: #333; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-right: 10px;">
+                            🔗 אחד בין שני אנשי הקשר
+                        </button>
+                    </div></div></div>`;
+                    searchResults.innerHTML = html;
+                    searchResults.style.display = 'block';
+                    lastSearchResultsHTML = html;
+                    
+                    // הוספת event listeners לכפתורי הבחירה
+                    setTimeout(() => {
+                        window.selectedContactIdForMerge = null;
+                        
+                        document.querySelectorAll('.contact-option').forEach(option => {
+                            option.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                
+                                // הסרת בחירה קודמת
+                                document.querySelectorAll('.contact-option').forEach(opt => {
+                                    opt.style.border = '2px solid #dee2e6';
+                                    opt.style.background = 'white';
+                                    opt.classList.remove('selected');
+                                });
+                                
+                                // סימון בחירה נוכחית
+                                this.style.border = '3px solid #28a745';
+                                this.style.background = '#f0fff4';
+                                this.classList.add('selected');
+                                
+                                const contactId = parseInt(this.dataset.contactId);
+                                window.selectedContactIdForMerge = contactId;
+                                
+                                // הצגת כפתורי המשך ואיחוד
+                                const continueBtnContainer = document.getElementById('continueBtnContainer');
+                                if (continueBtnContainer) {
+                                    continueBtnContainer.style.display = 'block';
+                                }
+                            });
+                        });
+                        
+                        // הוספת event listener לכפתור המשך
+                        const continueBtn = document.getElementById('continueBtn');
+                        if (continueBtn) {
+                            continueBtn.addEventListener('click', function() {
+                                if (window.selectedContactIdForMerge) {
+                                    window.selectContactForSearch(window.selectedContactIdForMerge);
+                                } else {
+                                    showMessage('אנא בחר איש קשר תחילה', 'error');
+                                }
+                            });
+                        }
+                        
+                        // הוספת event listener לכפתור איחוד
+                        const mergeBtn = document.getElementById('mergeBtn');
+                        if (mergeBtn) {
+                            mergeBtn.addEventListener('click', function() {
+                                if (window.duplicateContactsForMerge && window.duplicateContactsForMerge.length >= 2 && window.selectedContactIdForMerge) {
+                                    window.showMergeDataSelection(window.duplicateContactsForMerge, window.selectedContactIdForMerge);
+                                } else {
+                                    showMessage('אנא בחר איש קשר תחילה', 'error');
+                                }
+                            });
+                        }
+                    }, 200);
+                    
+                    return;
+                }
+                // אם אין כפילויות עם אותו וואטסאפ, ממשיכים עם הלוגיקה הרגילה
+            }
+            
+            // עדכון חיווי - מחפש לידים
+            searchResults.innerHTML = '<div style="padding: 20px; text-align: center; color: #667eea; font-weight: 600;">🔍 נמצאו ' + contacts.length + ' אנשי קשר - מחפש לידים...</div>';
+            
+            // חלוקה לפי וואטסאפ
+            const contactsBySelect = {
+                1374938: null, // הנהלת חשבונות
+                1374940: null, // גרפיקה
+                1374942: null  // שירות לקוחות
+            };
+            
+            // חיפוש לידים לכל איש קשר
+            for (let i = 0; i < contacts.length; i++) {
+                const contact = contacts[i];
+                const pipelineField = contact.custom_fields_values?.find(f => f.field_id === PIPELINE_FIELD_ID);
+                const contactPipelineEnumId = pipelineField?.values?.[0]?.enum_id;
+                
+                // עדכון חיווי
+                searchResults.innerHTML = `<div style="padding: 20px; text-align: center; color: #667eea; font-weight: 600;">🔍 בודק איש קשר ${i + 1}/${contacts.length} - מחפש לידים...</div>`;
+                
+                if (contactPipelineEnumId && contactsBySelect[contactPipelineEnumId] !== undefined) {
+                    const leads = await findLeadsByContact(contact.id);
+                    
+                    contactsBySelect[contactPipelineEnumId] = {
+                        contact: contact,
+                        leads: leads
+                    };
+                }
+            }
+            
+            let html = `<div class="contact-found">
+                <h3>✅ נמצאו ${contacts.length} אנשי קשר עם מספר טלפון: ${searchPhoneInput.value}</h3>
+            </div><div class="leads-list"><h4>לידים קיימים לפי וואטסאפ:</h4>`;
+            
+            // כפתורים לפעולה
+            html += '<div class="action-buttons">';
+            
+            Object.keys(contactsBySelect).forEach(enumId => {
+                const selectData = contactsBySelect[enumId];
+                const selectName = PIPELINE_FIELD_NAMES[enumId];
+                
+                if (selectData && selectData.leads && selectData.leads.length > 0) {
+                    // יש ליד קיים - רק לינק
+                    html += `<div class="select-action">
+                        <strong>${selectName}:</strong> 
+                        <a href="https://plusdesign24.kommo.com/leads/detail/${selectData.leads[0].id}" target="_blank" class="lead-link">פתח ליד קיים (${selectData.leads[0].id})</a>
+                        <br><small>איש קשר: ${selectData.contact.name || 'ללא שם'} (ID: ${selectData.contact.id})</small>
+                    </div>`;
+                } else if (selectData && selectData.contact) {
+                    // יש איש קשר אבל אין ליד - כפתור ליצירת ליד חדש
+                    html += `<div class="select-action">
+                        <strong>${selectName}:</strong> 
+                        <button type="button" class="create-lead-btn" data-enum-id="${enumId}" data-contact-id="${selectData.contact.id}">צור ליד חדש</button>
+                        <br><small>איש קשר קיים: ${selectData.contact.name || 'ללא שם'} (ID: ${selectData.contact.id})</small>
+                    </div>`;
+                } else {
+                    // אין איש קשר - כפתור ליצירת איש קשר וליד חדש
+                    html += `<div class="select-action">
+                        <strong>${selectName}:</strong> 
+                        <button type="button" class="create-lead-btn" data-enum-id="${enumId}">צור איש קשר וליד חדש</button>
+                    </div>`;
+                }
+            });
+            
+            html += '</div></div>';
+            
+            searchResults.innerHTML = html;
+            searchResults.style.display = 'block';
+            // שמירת HTML של תוצאות החיפוש
+            lastSearchResultsHTML = html;
+            
+            // הוספת event listeners לכפתורים
+            setTimeout(() => {
+                document.querySelectorAll('.create-lead-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        selectedPipelineFieldEnumId = parseInt(this.dataset.enumId);
+                        const contactId = this.dataset.contactId;
+                        if (contactId) {
+                            // יש איש קשר קיים - נשתמש בו
+                            foundContact = contacts.find(c => c.id === parseInt(contactId));
+                        } else {
+                            // אין איש קשר - ניצור חדש
+                            foundContact = null;
+                        }
+                        showLeadForm();
+                    });
+                });
+            }, 100);
+            
+            // שמירת contacts למקרה של חזרה
+            window.lastSearchContacts = contacts;
+        }
+        
+        // הצגת טופס הוספת ליד
+        function showLeadForm() {
+            searchStep.style.display = 'none';
+            leadForm.style.display = 'block';
+            
+            // מילוי אוטומטי של מספר טלפון (readonly)
+            document.getElementById('phone').value = searchPhoneInput.value;
+            document.getElementById('phone').readOnly = true;
+            
+            // מילוי אוטומטי של פרטי איש קשר אם נמצא
+            if (foundContact) {
+                document.getElementById('contactName').value = foundContact.name || '';
+                
+                // מילוי אימייל אם יש
+                const emailField = foundContact.custom_fields_values?.find(f => f.field_code === 'EMAIL');
+                if (emailField && emailField.values && emailField.values.length > 0) {
+                    document.getElementById('email').value = emailField.values[0].value || '';
+                }
+                
+                // מילוי סוג לקוח אם יש
+                const clientTypeField = foundContact.custom_fields_values?.find(f => f.field_id === CLIENT_TYPE_FIELD_ID);
+                if (clientTypeField && clientTypeField.values && clientTypeField.values.length > 0) {
+                    document.getElementById('clientType').value = clientTypeField.values[0].enum_id;
+                }
+            }
+            
+            // אם יש pipeline field enum id שנבחר, נבחר את ה-pipeline המתאים
+            if (selectedPipelineFieldEnumId && enumIdToPipelineIdMap[selectedPipelineFieldEnumId]) {
+                const pipelineId = enumIdToPipelineIdMap[selectedPipelineFieldEnumId];
+                pipelineSelect.value = pipelineId;
+                loadStatuses(pipelineId);
+            }
+        }
+        
+        // בחירת איש קשר להמשך חיפוש (כשיש יותר מאחד)
+        window.selectContactForSearch = async function(contactId) {
+            // חיפוש איש הקשר שנבחר
+            const selectedContact = window.lastSearchContacts?.find(c => {
+                const contactIdNum = typeof contactId === 'string' ? parseInt(contactId) : contactId;
+                const cIdNum = typeof c.id === 'string' ? parseInt(c.id) : c.id;
+                return cIdNum === contactIdNum;
+            });
+            
+            if (!selectedContact) {
+                showMessage('שגיאה: לא נמצא איש קשר', 'error');
+                return;
+            }
+            
+            // המשך עם איש הקשר שנבחר בלבד
+            await displaySearchResults([selectedContact]);
+        };
+        
+        // הצגת מסך בחירת נתונים לאיחוד
+        window.showMergeDataSelection = async function(contacts, mainContactId) {
+            const mainContact = contacts.find(c => {
+                const contactIdNum = typeof mainContactId === 'string' ? parseInt(mainContactId) : mainContactId;
+                const cIdNum = typeof c.id === 'string' ? parseInt(c.id) : c.id;
+                return cIdNum === contactIdNum;
+            });
+            
+            const otherContacts = contacts.filter(c => {
+                const contactIdNum = typeof mainContactId === 'string' ? parseInt(mainContactId) : mainContactId;
+                const cIdNum = typeof c.id === 'string' ? parseInt(c.id) : c.id;
+                return cIdNum !== contactIdNum;
+            });
+            
+            if (!mainContact || otherContacts.length === 0) {
+                showMessage('שגיאה: לא נמצאו אנשי קשר לאיחוד', 'error');
+                return;
+            }
+            
+            // טעינת לידים לכל אנשי הקשר
+            searchResults.innerHTML = '<div style="padding: 20px; text-align: center; color: #667eea; font-weight: 600;">🔍 טוען נתונים מלאים...</div>';
+            
+            const contactsWithLeads = [];
+            for (const contact of contacts) {
+                const leads = await findLeadsByContact(contact.id);
+                contactsWithLeads.push({ ...contact, leads: leads });
+            }
+            
+            // יצירת HTML לבחירת נתונים
+            let html = `<div class="contact-found">
+                <h3>🔗 איחוד אנשי קשר</h3>
+                <p style="margin: 15px 0; color: #856404;">בחר איזה נתונים להשאיר מכל איש קשר. איש קשר ראשי (ID: ${mainContact.id}) יישאר, האחרים יימחקו:</p>
+                <div style="margin-top: 20px;">`;
+            
+            // הצגת כל הנתונים לכל איש קשר
+            contactsWithLeads.forEach((contact, index) => {
+                const isMain = contact.id === mainContact.id;
+                const contactName = contact.name || 'ללא שם';
+                
+                // איסוף כל האימיילים (יכול להיות יותר מאחד)
+                const emailFields = contact.custom_fields_values?.filter(f => f.field_code === 'EMAIL') || [];
+                const emails = emailFields.flatMap(f => f.values?.map(v => v.value) || []).filter(e => e).join(', ') || 'ללא אימייל';
+                
+                // איסוף כל הטלפונים (יכול להיות יותר מאחד מכל סוג)
+                const phoneFields = contact.custom_fields_values?.filter(f => 
+                    f.field_code === 'PHONE' || f.field_code === 'PHONE_MOBILE' || f.field_code === 'PHONE_WORK'
+                ) || [];
+                const phones = phoneFields.flatMap(f => f.values?.map(v => v.value) || []).filter(p => p).join(', ') || 'ללא טלפון';
+                
+                const clientTypeField = contact.custom_fields_values?.find(f => f.field_id === CLIENT_TYPE_FIELD_ID);
+                const clientType = clientTypeField?.values?.[0]?.value || 'לא מוגדר';
+                const pipelineField = contact.custom_fields_values?.find(f => f.field_id === PIPELINE_FIELD_ID);
+                const pipelineValue = pipelineField?.values?.[0]?.value || 'לא מוגדר';
+                const leadsCount = contact.leads?.length || 0;
+                
+                html += `<div style="padding: 15px; margin: 15px 0; border: ${isMain ? '3px solid #28a745' : '2px solid #dee2e6'}; border-radius: 8px; background: ${isMain ? '#f0fff4' : 'white'};">
+                    <strong style="font-size: 16px; color: ${isMain ? '#155724' : '#333'};">
+                        ${isMain ? '✅ איש קשר ראשי (יישאר)' : '📋 איש קשר נוסף (יימחק)'}: ${contactName} (ID: ${contact.id})
+                    </strong>
+                    <div style="margin-top: 10px; font-size: 14px;">
+                        <div><strong>📧 אימיילים:</strong> ${emails}</div>
+                        <div><strong>📞 טלפונים:</strong> ${phones}</div>
+                        <div><strong>👤 סוג לקוח:</strong> ${clientType}</div>
+                        <div><strong>📋 וואטסאפ:</strong> ${pipelineValue}</div>
+                        <div><strong>📊 לידים:</strong> ${leadsCount} לידים</div>
+                    </div>
+                </div>`;
+            });
+            
+            // בחירת שם
+            html += `<div style="padding: 15px; margin: 15px 0; border: 1px solid #dee2e6; border-radius: 8px; background: white;">
+                <label style="font-weight: 600; display: block; margin-bottom: 10px;">שם איש קשר:</label>`;
+            contactsWithLeads.forEach(contact => {
+                const isMain = contact.id === mainContact.id;
+                const contactName = contact.name || 'ללא שם';
+                html += `<label style="display: block; padding: 8px; margin: 5px 0; cursor: pointer;">
+                    <input type="radio" name="merge_name" value="${contact.id}" ${isMain ? 'checked' : ''} style="margin-left: 8px;">
+                    ${contactName} (ID: ${contact.id})
+                </label>`;
+            });
+            html += `</div>`;
+            
+            // בחירת אימיילים (מרובה) - כל אימייל בנפרד, ללא כפילויות
+            html += `<div style="padding: 15px; margin: 15px 0; border: 1px solid #dee2e6; border-radius: 8px; background: white;">
+                <label style="font-weight: 600; display: block; margin-bottom: 10px;">אימיילים (ניתן לבחור כמה):</label>`;
+            
+            // איסוף כל האימיילים ללא כפילויות
+            const uniqueEmails = new Map(); // email -> {contactId, isMain}
+            contactsWithLeads.forEach(contact => {
+                const isMain = contact.id === mainContact.id;
+                const emailFields = contact.custom_fields_values?.filter(f => f.field_code === 'EMAIL') || [];
+                
+                emailFields.forEach(emailField => {
+                    if (emailField.values && emailField.values.length > 0) {
+                        emailField.values.forEach(emailValue => {
+                            const email = emailValue.value;
+                            if (email && !uniqueEmails.has(email)) {
+                                uniqueEmails.set(email, { contactId: contact.id, isMain: isMain });
+                            } else if (email && uniqueEmails.has(email)) {
+                                // אם האימייל כבר קיים, נשמור את זה של איש הקשר הראשי
+                                const existing = uniqueEmails.get(email);
+                                if (isMain && !existing.isMain) {
+                                    uniqueEmails.set(email, { contactId: contact.id, isMain: isMain });
+                                }
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // הצגת האימיילים הייחודיים
+            uniqueEmails.forEach((data, email) => {
+                html += `<label style="display: block; padding: 8px; margin: 5px 0; cursor: pointer;">
+                    <input type="checkbox" name="merge_email" value="${data.contactId}_${email}" ${data.isMain ? 'checked' : ''} style="margin-left: 8px;">
+                    ${email} (ID: ${data.contactId})
+                </label>`;
+            });
+            html += `</div>`;
+            
+            // בחירת טלפונים (מרובה) - ללא כפילויות
+            html += `<div style="padding: 15px; margin: 15px 0; border: 1px solid #dee2e6; border-radius: 8px; background: white;">
+                <label style="font-weight: 600; display: block; margin-bottom: 10px;">טלפונים (ניתן לבחור כמה):</label>`;
+            
+            // איסוף כל הטלפונים ללא כפילויות
+            const uniquePhones = new Map(); // phone_fieldCode -> {contactId, fieldCode, isMain}
+            contactsWithLeads.forEach(contact => {
+                const isMain = contact.id === mainContact.id;
+                const phoneFields = contact.custom_fields_values?.filter(f => 
+                    f.field_code === 'PHONE' || f.field_code === 'PHONE_MOBILE' || f.field_code === 'PHONE_WORK'
+                ) || [];
+                
+                phoneFields.forEach(phoneField => {
+                    const fieldCode = phoneField.field_code;
+                    if (phoneField.values && phoneField.values.length > 0) {
+                        phoneField.values.forEach(phoneValueObj => {
+                            const phoneValue = phoneValueObj.value;
+                            if (phoneValue) {
+                                const phoneKey = `${phoneValue}_${fieldCode}`;
+                                if (!uniquePhones.has(phoneKey)) {
+                                    uniquePhones.set(phoneKey, { contactId: contact.id, fieldCode: fieldCode, isMain: isMain });
+                                } else if (uniquePhones.has(phoneKey)) {
+                                    // אם הטלפון כבר קיים, נשמור את זה של איש הקשר הראשי
+                                    const existing = uniquePhones.get(phoneKey);
+                                    if (isMain && !existing.isMain) {
+                                        uniquePhones.set(phoneKey, { contactId: contact.id, fieldCode: fieldCode, isMain: isMain });
+                                    }
+                                }
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // הצגת הטלפונים הייחודיים
+            uniquePhones.forEach((data, phoneKey) => {
+                const [phoneValue, fieldCode] = phoneKey.split('_');
+                html += `<label style="display: block; padding: 8px; margin: 5px 0; cursor: pointer;">
+                    <input type="checkbox" name="merge_phone" value="${data.contactId}_${fieldCode}_${phoneValue}" ${data.isMain ? 'checked' : ''} style="margin-left: 8px;">
+                    ${phoneValue} (${fieldCode === 'PHONE' ? 'טלפון' : fieldCode === 'PHONE_MOBILE' ? 'נייד' : 'עבודה'}) - ID: ${data.contactId}
+                </label>`;
+            });
+            html += `</div>`;
+            
+            // כפתורי אישור וביטול
+            html += `<div style="margin-top: 20px; text-align: center;">
+                <button type="button" id="confirmMergeBtn" style="padding: 12px 30px; background: #28a745; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-left: 10px;">
+                    ✅ אמת איחוד
+                </button>
+                <button type="button" id="cancelMergeBtn" style="padding: 12px 30px; background: #6c757d; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-right: 10px;">
+                    ביטול
+                </button>
+            </div></div>`;
+            
+            searchResults.innerHTML = html;
+            searchResults.style.display = 'block';
+            
+            // Event listeners
+            document.getElementById('confirmMergeBtn').addEventListener('click', function() {
+                const selectedNameId = document.querySelector('input[name="merge_name"]:checked')?.value;
+                
+                // איסוף כל האימיילים שנבחרו
+                const selectedEmails = Array.from(document.querySelectorAll('input[name="merge_email"]:checked')).map(cb => cb.value);
+                
+                // איסוף כל הטלפונים שנבחרו
+                const selectedPhones = Array.from(document.querySelectorAll('input[name="merge_phone"]:checked')).map(cb => cb.value);
+                
+                window.mergeContacts(contactsWithLeads, mainContactId, selectedNameId, selectedEmails, selectedPhones);
+            });
+            
+            document.getElementById('cancelMergeBtn').addEventListener('click', function() {
+                // חזרה למסך הבחירה
+                window.lastSearchResultsHTML = null;
+                displaySearchResults(contacts);
+            });
+        };
+        
+        // איחוד שני אנשי קשר
+        window.mergeContacts = async function(contacts, mainContactId, selectedNameId, selectedEmails, selectedPhones) {
+            if (!contacts || contacts.length < 2) {
+                showMessage('נדרשים לפחות 2 אנשי קשר לאיחוד', 'error');
+                return;
+            }
+            
+            const mainContact = contacts.find(c => {
+                const contactIdNum = typeof mainContactId === 'string' ? parseInt(mainContactId) : mainContactId;
+                const cIdNum = typeof c.id === 'string' ? parseInt(c.id) : c.id;
+                return cIdNum === contactIdNum;
+            });
+            
+            if (!mainContact) {
+                showMessage('שגיאה: לא נמצא איש קשר ראשי', 'error');
+                return;
+            }
+            
+            const otherContacts = contacts.filter(c => {
+                const contactIdNum = typeof mainContactId === 'string' ? parseInt(mainContactId) : mainContactId;
+                const cIdNum = typeof c.id === 'string' ? parseInt(c.id) : c.id;
+                return cIdNum !== contactIdNum;
+            });
+            
+            if (otherContacts.length === 0) {
+                showMessage('לא נמצאו אנשי קשר נוספים לאיחוד', 'error');
+                return;
+            }
+            
+            // חיווי שהאיחוד מתבצע
+            searchResults.innerHTML = '<div style="padding: 20px; text-align: center; color: #667eea; font-weight: 600;">🔗 מאחד אנשי קשר...</div>';
+            loading.classList.add('show');
+            
+            try {
+                // בחירת הנתונים לפי הבחירה של המשתמש
+                const nameContact = contacts.find(c => {
+                    const cIdNum = typeof c.id === 'string' ? parseInt(c.id) : c.id;
+                    const selectedId = typeof selectedNameId === 'string' ? parseInt(selectedNameId) : selectedNameId;
+                    return cIdNum === selectedId;
+                }) || mainContact;
+                
+                // איסוף כל האימיילים שנבחרו (יכול להיות יותר מאימייל אחד לאיש קשר)
+                const emailFields = [];
+                if (selectedEmails && selectedEmails.length > 0) {
+                    selectedEmails.forEach(emailValue => {
+                        const parts = emailValue.split('_');
+                        if (parts.length >= 2) {
+                            const contactId = parts[0];
+                            const email = parts.slice(1).join('_'); // במקרה שיש _ באימייל
+                            const contact = contacts.find(c => {
+                                const cIdNum = typeof c.id === 'string' ? parseInt(c.id) : c.id;
+                                const selectedId = typeof contactId === 'string' ? parseInt(contactId) : contactId;
+                                return cIdNum === selectedId;
+                            });
+                            if (contact) {
+                                // חיפוש כל האימיילים של איש הקשר
+                                const contactEmailFields = contact.custom_fields_values?.filter(f => f.field_code === 'EMAIL') || [];
+                                contactEmailFields.forEach(emailField => {
+                                    if (emailField.values) {
+                                        emailField.values.forEach(emailVal => {
+                                            if (emailVal.value === email) {
+                                                // יצירת עותק של השדה עם האימייל הספציפי
+                                                emailFields.push({
+                                                    field_code: 'EMAIL',
+                                                    values: [emailVal]
+                                                });
+                                            }
+                                        });
+                                    }
+                                });
+                            }
+                        }
+                    });
+                }
+                
+                // איסוף כל הטלפונים שנבחרו (יכול להיות יותר מטלפון אחד מכל סוג)
+                const phoneFields = [];
+                if (selectedPhones && selectedPhones.length > 0) {
+                    selectedPhones.forEach(phoneValue => {
+                        const parts = phoneValue.split('_');
+                        if (parts.length >= 3) {
+                            const contactId = parts[0];
+                            const fieldCode = parts[1];
+                            const phone = parts.slice(2).join('_'); // במקרה שיש _ בטלפון
+                            const contact = contacts.find(c => {
+                                const cIdNum = typeof c.id === 'string' ? parseInt(c.id) : c.id;
+                                const selectedId = typeof contactId === 'string' ? parseInt(contactId) : contactId;
+                                return cIdNum === selectedId;
+                            });
+                            if (contact) {
+                                // חיפוש כל הטלפונים של איש הקשר מאותו סוג
+                                const contactPhoneFields = contact.custom_fields_values?.filter(f => f.field_code === fieldCode) || [];
+                                contactPhoneFields.forEach(phoneField => {
+                                    if (phoneField.values) {
+                                        phoneField.values.forEach(phoneVal => {
+                                            if (phoneVal.value === phone) {
+                                                // יצירת עותק של השדה עם הטלפון הספציפי
+                                                phoneFields.push({
+                                                    field_code: fieldCode,
+                                                    values: [phoneVal]
+                                                });
+                                            }
+                                        });
+                                    }
+                                });
+                            }
+                        }
+                    });
+                }
+                
+                // איסוף כל הלידים מכל אנשי הקשר והעברתם לאיש הקשר הראשי
+                for (const contact of otherContacts) {
+                    if (contact.leads && contact.leads.length > 0) {
+                        for (const lead of contact.leads) {
+                            try {
+                                // העברת הליד לאיש הקשר הראשי
+                                await fetch(`${API_BASE}/leads/${lead.id}`, {
+                                    method: 'PATCH',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({
+                                        _embedded: {
+                                            contacts: [{
+                                                id: mainContact.id
+                                            }]
+                                        }
+                                    })
+                                });
+                            } catch (leadError) {
+                                // שגיאה בהעברת ליד - ממשיך
+                            }
+                        }
+                    }
+                }
+                
+                // עדכון איש הקשר הראשי עם הנתונים שנבחרו
+                const updateData = {
+                    name: nameContact.name || mainContact.name,
+                    custom_fields_values: []
+                };
+                
+                // איחוד אימיילים לפי field_code (יכול להיות כמה אימיילים)
+                const emailFieldsByCode = {};
+                if (emailFields && emailFields.length > 0) {
+                    emailFields.forEach(emailField => {
+                        if (!emailFieldsByCode['EMAIL']) {
+                            emailFieldsByCode['EMAIL'] = {
+                                field_code: 'EMAIL',
+                                values: []
+                            };
+                        }
+                        if (emailField.values && emailField.values.length > 0) {
+                            emailField.values.forEach(val => {
+                                // הוספה רק אם האימייל לא קיים כבר
+                                if (!emailFieldsByCode['EMAIL'].values.find(v => v.value === val.value)) {
+                                    emailFieldsByCode['EMAIL'].values.push(val);
+                                }
+                            });
+                        }
+                    });
+                }
+                
+                // איחוד טלפונים לפי field_code (יכול להיות כמה טלפונים מכל סוג)
+                const phoneFieldsByCode = {};
+                if (phoneFields && phoneFields.length > 0) {
+                    phoneFields.forEach(phoneField => {
+                        const fieldCode = phoneField.field_code;
+                        if (!phoneFieldsByCode[fieldCode]) {
+                            phoneFieldsByCode[fieldCode] = {
+                                field_code: fieldCode,
+                                values: []
+                            };
+                        }
+                        if (phoneField.values && phoneField.values.length > 0) {
+                            phoneField.values.forEach(val => {
+                                // הוספה רק אם הטלפון לא קיים כבר
+                                if (!phoneFieldsByCode[fieldCode].values.find(v => v.value === val.value)) {
+                                    phoneFieldsByCode[fieldCode].values.push(val);
+                                }
+                            });
+                        }
+                    });
+                }
+                
+                // הוספת כל האימיילים המאוחדים
+                Object.values(emailFieldsByCode).forEach(emailField => {
+                    if (emailField.values.length > 0) {
+                        updateData.custom_fields_values.push(emailField);
+                    }
+                });
+                
+                // הוספת כל הטלפונים המאוחדים
+                Object.values(phoneFieldsByCode).forEach(phoneField => {
+                    if (phoneField.values.length > 0) {
+                        updateData.custom_fields_values.push(phoneField);
+                    }
+                });
+                
+                // הוספת כל השדות המותאמים מאיש הקשר הראשי
+                if (mainContact.custom_fields_values) {
+                    mainContact.custom_fields_values.forEach(field => {
+                        if (field.field_code !== 'EMAIL' && 
+                            field.field_code !== 'PHONE' && 
+                            field.field_code !== 'PHONE_MOBILE' && 
+                            field.field_code !== 'PHONE_WORK') {
+                            const existingField = updateData.custom_fields_values.find(f => f.field_id === field.field_id);
+                            if (!existingField) {
+                                updateData.custom_fields_values.push(field);
+                            }
+                        }
+                    });
+                }
+                
+                // עדכון איש הקשר הראשי
+                const updateResponse = await fetch(`${API_BASE}/contacts/${mainContact.id}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updateData)
+                });
+                
+                if (!updateResponse.ok) {
+                    const errorText = await updateResponse.text();
+                    throw new Error(`שגיאה בעדכון איש קשר: ${errorText}`);
+                }
+                
+                // עדכון אנשי הקשר הנוספים - הסרת כל הנתונים כדי שלא יימצאו בחיפוש
+                // הערה: Kommo API לא תומך במחיקה ישירה של אנשי קשר
+                // לכן נסיר את כל הטלפונים והאימיילים ונשנה את השם כדי שלא יימצא בחיפוש
+                const updatedContacts = [];
+                for (const otherContact of otherContacts) {
+                    try {
+                        // קבלת איש הקשר המעודכן כדי לראות את כל השדות
+                        const contactResponse = await fetch(`${API_BASE}/contacts/${otherContact.id}`, {
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            }
+                        });
+                        
+                        let allCustomFields = [];
+                        
+                        if (contactResponse.ok) {
+                            const contactData = await contactResponse.json();
+                            console.log(`📋 איש קשר ${otherContact.id} - שדות קיימים:`, contactData.custom_fields_values);
+                            
+                            // שמירת כל השדות הקיימים
+                            allCustomFields = contactData.custom_fields_values || [];
+                        }
+                        
+                        // יצירת רשימת שדות מעודכנת - כל השדות הקיימים, אבל טלפונים ואימיילים ריקים
+                        const updatedCustomFields = allCustomFields.map(field => {
+                            // אם זה שדה טלפון או אימייל, נחזיר אותו ריק
+                            if (field.field_code === 'PHONE' || field.field_code === 'PHONE_MOBILE' || field.field_code === 'PHONE_WORK' || field.field_code === 'EMAIL') {
+                                return {
+                                    field_code: field.field_code,
+                                    values: []
+                                };
+                            }
+                            // אחרת, נשאיר את השדה כמו שהוא
+                            return field;
+                        });
+                        
+                        // הוספת שדות טלפון ואימייל ריקים אם הם לא היו קיימים
+                        const phoneEmailFields = ['PHONE', 'PHONE_MOBILE', 'PHONE_WORK', 'EMAIL'];
+                        for (const fieldCode of phoneEmailFields) {
+                            if (!updatedCustomFields.find(f => f.field_code === fieldCode)) {
+                                updatedCustomFields.push({
+                                    field_code: fieldCode,
+                                    values: []
+                                });
+                            }
+                        }
+                        
+                        console.log(`🗑️ מסיר טלפונים ואימיילים מאיש קשר ${otherContact.id}`);
+                        
+                        const patchResponse = await fetch(`${API_BASE}/contacts/${otherContact.id}`, {
+                            method: 'PATCH',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: `[נמחק - אוחד] ${otherContact.name || 'ללא שם'}`,
+                                custom_fields_values: updatedCustomFields
+                            })
+                        });
+                        
+                        const patchStatus = patchResponse.status;
+                        const patchOk = patchResponse.ok;
+                        
+                        if (patchOk) {
+                            updatedContacts.push(otherContact.id);
+                            console.log(`✅ איש קשר ${otherContact.id} עודכן בהצלחה - כל הטלפונים והאימיילים הוסרו`);
+                        } else {
+                            const errorText = await patchResponse.text().catch(() => '');
+                            console.error(`❌ שגיאה בעדכון איש קשר ${otherContact.id}:`, patchStatus, errorText);
+                        }
+                    } catch (patchError) {
+                        console.error(`❌ שגיאה בעדכון איש קשר ${otherContact.id}:`, patchError);
+                    }
+                }
+                
+                // הודעה על מספר אנשי קשר שעודכנו
+                console.log(`📊 סיכום עדכון: ${updatedContacts.length} מתוך ${otherContacts.length} אנשי קשר`);
+                if (updatedContacts.length === otherContacts.length) {
+                    // כל אנשי הקשר הנוספים עודכנו (הסרת טלפונים/אימיילים)
+                    console.log(`✅ כל אנשי הקשר הנוספים עודכנו - טלפונים ואימיילים הוסרו`);
+                } else if (updatedContacts.length > 0) {
+                    // חלק מאנשי הקשר עודכנו
+                    showMessage(`⚠️ ${updatedContacts.length} מתוך ${otherContacts.length} אנשי קשר עודכנו. אנא בדוק בקונסול (F12) לפרטים נוספים.`, 'error');
+                } else {
+                    // לא ניתן לעדכן את אנשי הקשר הנוספים
+                    showMessage(`❌ לא ניתן לעדכן את אנשי הקשר הנוספים. אנא בדוק בקונסול (F12) לפרטים נוספים.`, 'error');
+                }
+                
+                // קבלת איש הקשר המעודכן
+                const updatedMainContact = await fetch(`${API_BASE}/contacts/${mainContact.id}?with=leads`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (updatedMainContact.ok) {
+                    const updatedContact = await updatedMainContact.json();
+                    showMessage('✅ אנשי הקשר אוחדו בהצלחה!', 'success');
+                    // המשך עם איש הקשר המאוחד בלבד
+                    await displaySearchResults([updatedContact]);
+                } else {
+                    // אם לא ניתן לעדכן, המשך עם איש הקשר המקורי
+                    await displaySearchResults([mainContact]);
+                }
+            } catch (error) {
+                showMessage(`שגיאה באיחוד: ${error.message}`, 'error');
+                // המשך עם איש הקשר הראשי בלבד
+                await displaySearchResults([mainContact]);
+            } finally {
+                loading.classList.remove('show');
+            }
+        };
+        
+        // חזרה לשלב החיפוש - פונקציה גלובלית
+        window.goBackToSearch = function() {
+            leadForm.style.display = 'none';
+            searchStep.style.display = 'block';
+            
+            // אם יש תוצאות חיפוש שמורות, הצג אותן שוב
+            if (lastSearchResultsHTML !== null) {
+                searchResults.innerHTML = lastSearchResultsHTML;
+                searchResults.style.display = 'block';
+                
+                // הוספת event listeners לכפתורים מחדש
+                setTimeout(() => {
+                    document.querySelectorAll('.create-lead-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            selectedPipelineFieldEnumId = parseInt(this.dataset.enumId);
+                            const contactId = this.dataset.contactId;
+                            if (contactId && window.lastSearchContacts) {
+                                foundContact = window.lastSearchContacts.find(c => c.id === parseInt(contactId));
+                            } else {
+                                foundContact = null;
+                            }
+                            showLeadForm();
+                        });
+                    });
+                }, 100);
+            } else {
+                searchResults.style.display = 'none';
+            }
+            
+            // איפוס הטופס
+            form.reset();
+            document.getElementById('phone').readOnly = false;
+            foundContact = null;
+            selectedPipelineFieldEnumId = null;
+        };
+        
+        // ולידציה של מספר טלפון
+        function isValidPhoneNumber(phone) {
+            if (!phone) return false;
+            
+            // הסרת תווים מיוחדים לבדיקה
+            const digitsOnly = phone.replace(/[\s\-\(\)\+]/g, '');
+            
+            // בדיקה שהמספר מכיל רק ספרות (אחרי הסרת תווים מיוחדים)
+            if (!/^\d+$/.test(digitsOnly)) {
+                return false;
+            }
+            
+            // בדיקה מינימלית - לפחות 10 תווים
+            if (digitsOnly.length < 10) {
+                return false;
+            }
+            
+            // אם המספר מתחיל ב-05, הוא חייב להיות בדיוק 10 ספרות
+            if (digitsOnly.startsWith('05')) {
+                if (digitsOnly.length !== 10) {
+                    return false;
+                }
+            }
+            // אם לא מתחיל ב-05, יכול להיות יותר מ-10 ספרות (עד 12)
+            else if (digitsOnly.length > 12) {
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // פונקציה לביצוע החיפוש
+        async function performSearch() {
+            const phone = searchPhoneInput.value.trim();
+            if (!phone) {
+                showMessage('אנא הזן מספר טלפון', 'error');
+                return;
+            }
+            
+            // ולידציה של מספר הטלפון
+            if (!isValidPhoneNumber(phone)) {
+                showMessage('מספר טלפון לא תקין. אנא הזן מספר תקין (לדוגמה: 050-1234567)', 'error');
+                return;
+            }
+            
+            // חיווי שהחיפוש מתבצע
+            searchBtn.disabled = true;
+            searchBtn.textContent = '🔍 מחפש...';
+            searchResults.style.display = 'none';
+            searchResults.innerHTML = '<div style="padding: 20px; text-align: center; color: #667eea; font-weight: 600;">🔍 מחפש אנשי קשר ולידים...</div>';
+            searchResults.style.display = 'block';
+            loading.classList.add('show');
+            
+            try {
+                // חיפוש כל אנשי הקשר עם אותו מספר טלפון
+                const contacts = await findAllContactsByPhone(phone);
+                await displaySearchResults(contacts);
+            } catch (error) {
+                console.error('שגיאה בחיפוש:', error);
+                showMessage(`שגיאה בחיפוש: ${error.message}`, 'error');
+                searchResults.innerHTML = `<div style="padding: 20px; text-align: center; color: #dc3545;">❌ שגיאה בחיפוש: ${error.message}</div>`;
+            } finally {
+                loading.classList.remove('show');
+                searchBtn.disabled = false;
+                searchBtn.textContent = '🔍 חפש';
+            }
+        }
+        
+        // חיפוש איש קשר - לחיצה על כפתור
+        searchBtn.addEventListener('click', performSearch);
+        
+        // חיפוש איש קשר - לחיצה על Enter במקלדת
+        searchPhoneInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' || event.keyCode === 13) {
+                event.preventDefault();
+                performSearch();
+            }
+        });
+        
+        // הגבלת הקלדה בזמן אמת
+        searchPhoneInput.addEventListener('input', function(event) {
+            let value = this.value;
+            
+            // הסרת תווים לא מורשים (רק ספרות, מקפים, רווחים, סוגריים, פלוס)
+            value = value.replace(/[^\d\s\-\(\)\+]/g, '');
+            
+            // קבלת רק הספרות לבדיקת אורך
+            const digitsOnly = value.replace(/[\s\-\(\)\+]/g, '');
+            
+            // בדיקה אם מתחיל ב-05 - מגביל ל-10 ספרות
+            if (digitsOnly.startsWith('05')) {
+                if (digitsOnly.length > 10) {
+                    // חיתוך ל-10 ספרות
+                    let count = 0;
+                    let newValue = '';
+                    for (let i = 0; i < value.length; i++) {
+                        if (/\d/.test(value[i])) {
+                            count++;
+                            if (count > 10) continue;
+                        }
+                        newValue += value[i];
+                    }
+                    value = newValue;
+                }
+            } else {
+                // אם לא מתחיל ב-05, מגביל ל-12 ספרות
+                if (digitsOnly.length > 12) {
+                    let count = 0;
+                    let newValue = '';
+                    for (let i = 0; i < value.length; i++) {
+                        if (/\d/.test(value[i])) {
+                            count++;
+                            if (count > 12) continue;
+                        }
+                        newValue += value[i];
+                    }
+                    value = newValue;
+                }
+            }
+            
+            // עדכון הערך
+            this.value = value;
+        });
+        
+        // מניעת הדבקה של טקסט לא תקין
+        searchPhoneInput.addEventListener('paste', function(event) {
+            event.preventDefault();
+            const pastedText = (event.clipboardData || window.clipboardData).getData('text');
+            let cleanedText = pastedText.replace(/[^\d\s\-\(\)\+]/g, '');
+            
+            const digitsOnly = cleanedText.replace(/[\s\-\(\)\+]/g, '');
+            
+            // הגבלת אורך לפי הכללים
+            if (digitsOnly.startsWith('05')) {
+                if (digitsOnly.length > 10) {
+                    let count = 0;
+                    let newValue = '';
+                    for (let i = 0; i < cleanedText.length; i++) {
+                        if (/\d/.test(cleanedText[i])) {
+                            count++;
+                            if (count > 10) continue;
+                        }
+                        newValue += cleanedText[i];
+                    }
+                    cleanedText = newValue;
+                }
+            } else {
+                if (digitsOnly.length > 12) {
+                    let count = 0;
+                    let newValue = '';
+                    for (let i = 0; i < cleanedText.length; i++) {
+                        if (/\d/.test(cleanedText[i])) {
+                            count++;
+                            if (count > 12) continue;
+                        }
+                        newValue += cleanedText[i];
+                    }
+                    cleanedText = newValue;
+                }
+            }
+            
+            // הוספת הטקסט המנוקה
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+            const currentValue = this.value;
+            this.value = currentValue.substring(0, start) + cleanedText + currentValue.substring(end);
+            this.setSelectionRange(start + cleanedText.length, start + cleanedText.length);
+        });
+
+        // טעינת pipelines
+        async function loadPipelines() {
+            try {
+                pipelineSelect.innerHTML = '<option value="">טוען pipelines...</option>';
+                
+                const response = await fetch(`${API_BASE}/leads/pipelines`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Response error:', response.status, errorText);
+                    throw new Error(`שגיאה ${response.status}: ${errorText}`);
+                }
+
+                const data = await response.json();
+                const pipelines = data._embedded?.pipelines || [];
+
+                if (pipelines.length === 0) {
+                    pipelineSelect.innerHTML = '<option value="">לא נמצאו pipelines</option>';
+                    showMessage('לא נמצאו pipelines בחשבון', 'error');
+                    return;
+                }
+
+                pipelineSelect.innerHTML = '<option value="">בחר pipeline</option>';
+                pipelines.forEach(pipeline => {
+                    // דילוג על pipeline בשם "בוט"
+                    if (pipeline.name.toLowerCase().includes('בוט') || pipeline.name.toLowerCase() === 'בוט') {
+                        return;
+                    }
+                    const option = document.createElement('option');
+                    option.value = pipeline.id;
+                    option.textContent = pipeline.name;
+                    option.dataset.pipelineName = pipeline.name; // שמירת שם ה-pipeline
+                    pipelineSelect.appendChild(option);
+                    
+                    // יצירת מפה מ-pipeline name ל-pipeline id (לשימוש מאוחר יותר)
+                    const pipelineFieldEnumId = getPipelineFieldEnumId(pipeline.name);
+                    if (pipelineFieldEnumId) {
+                        enumIdToPipelineIdMap[pipelineFieldEnumId] = pipeline.id;
+                    }
+                });
+                
+            } catch (error) {
+                console.error('שגיאה בטעינת pipelines:', error);
+                pipelineSelect.innerHTML = '<option value="">שגיאה בטעינת pipelines</option>';
+                showMessage(`שגיאה בטעינת pipelines: ${error.message}. בדוק את הקונסול לפרטים נוספים.`, 'error');
+            }
+        }
+
+        // טעינת statuses לפי pipeline
+        async function loadStatuses(pipelineId) {
+            if (!pipelineId) {
+                statusSelect.innerHTML = '<option value="">בחר pipeline קודם</option>';
+                statusSelect.disabled = true;
+                return;
+            }
+
+            try {
+                statusSelect.innerHTML = '<option value="">טוען שלבים...</option>';
+                statusSelect.disabled = true;
+                
+                const response = await fetch(`${API_BASE}/leads/pipelines/${pipelineId}/statuses`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Response error:', response.status, errorText);
+                    throw new Error(`שגיאה ${response.status}: ${errorText}`);
+                }
+
+                const data = await response.json();
+                const statuses = data._embedded?.statuses || [];
+
+                if (statuses.length === 0) {
+                    statusSelect.innerHTML = '<option value="">לא נמצאו שלבים</option>';
+                    return;
+                }
+
+                statusSelect.innerHTML = '<option value="">בחר שלב</option>';
+                statuses.forEach(status => {
+                    // דילוג על שלבים: INCOMING, LOST, WON, מיון פניות (כולל וריאציות)
+                    const statusNameUpper = status.name.toUpperCase();
+                    const statusName = status.name;
+                    if (statusNameUpper.includes('INCOMING') || 
+                        statusNameUpper.includes('LOST') || 
+                        statusNameUpper.includes('WON') ||
+                        statusName.includes('מיון פניות')) {
+                        return;
+                    }
+                    const option = document.createElement('option');
+                    option.value = status.id;
+                    option.textContent = status.name;
+                    statusSelect.appendChild(option);
+                });
+                statusSelect.disabled = false;
+            } catch (error) {
+                console.error('שגיאה בטעינת statuses:', error);
+                statusSelect.innerHTML = '<option value="">שגיאה בטעינת statuses</option>';
+                showMessage(`שגיאה בטעינת שלבים: ${error.message}`, 'error');
+            }
+        }
+
+        // טעינת אפשרויות שדה pipeline מותאם (ליצירת מפה)
+        async function loadPipelineFieldOptions() {
+            try {
+                // השדה נמצא ב-contacts, לא ב-leads
+                const response = await fetch(`${API_BASE}/contacts/custom_fields/${PIPELINE_FIELD_ID}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    console.warn('שגיאה בטעינת שדה pipeline מותאם - המשך ללא שדה זה');
+                    return;
+                }
+
+                const fieldData = await response.json();
+                const enums = fieldData.enums || [];
+
+                // יצירת מפה: שם pipeline -> enum_id
+                pipelineFieldEnumMap = {};
+                enums.forEach(enumOption => {
+                    pipelineFieldEnumMap[enumOption.value] = enumOption.id;
+                });
+            } catch (error) {
+                console.error('שגיאה בטעינת שדה pipeline מותאם:', error);
+            }
+        }
+        
+        // פונקציה לקבלת enum_id של שדה pipeline מותאם לפי שם pipeline
+        function getPipelineFieldEnumId(pipelineName) {
+            // ניסיון התאמה מדויקת
+            if (pipelineFieldEnumMap[pipelineName]) {
+                return pipelineFieldEnumMap[pipelineName];
+            }
+            
+            // ניסיון התאמה חלקית (case-insensitive)
+            const pipelineNameLower = pipelineName.toLowerCase().trim();
+            for (const [enumName, enumId] of Object.entries(pipelineFieldEnumMap)) {
+                if (enumName.toLowerCase().trim() === pipelineNameLower) {
+                    return enumId;
+                }
+            }
+            
+            // ניסיון התאמה חלקית (מכיל)
+            for (const [enumName, enumId] of Object.entries(pipelineFieldEnumMap)) {
+                if (enumName.toLowerCase().includes(pipelineNameLower) || 
+                    pipelineNameLower.includes(enumName.toLowerCase())) {
+                    return enumId;
+                }
+            }
+            
+            return null;
+        }
+
+        // טעינת אפשרויות שדה סוג לקוח
+        async function loadClientTypeOptions() {
+            try {
+                clientTypeSelect.innerHTML = '<option value="">טוען אפשרויות...</option>';
+                
+                const response = await fetch(`${API_BASE}/contacts/custom_fields/${CLIENT_TYPE_FIELD_ID}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('שגיאה בטעינת שדה סוג לקוח');
+                }
+
+                const fieldData = await response.json();
+                const enums = fieldData.enums || [];
+
+                if (enums.length === 0) {
+                    clientTypeSelect.innerHTML = '<option value="">לא נמצאו אפשרויות</option>';
+                    return;
+                }
+
+                clientTypeSelect.innerHTML = '<option value="">בחר סוג לקוח</option>';
+                enums.forEach(enumOption => {
+                    const option = document.createElement('option');
+                    option.value = enumOption.id;
+                    option.textContent = enumOption.value;
+                    clientTypeSelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('שגיאה בטעינת סוג לקוח:', error);
+                clientTypeSelect.innerHTML = '<option value="">שגיאה בטעינת אפשרויות</option>';
+            }
+        }
+
+        // שינוי סוג לקוח - בדיקה אם צריך שם חברה
+        clientTypeSelect.addEventListener('change', function() {
+            const selectedText = this.options[this.selectedIndex]?.textContent || '';
+            // אם נבחר "עסקי" או משהו דומה, הצג שם חברה
+            if (selectedText.toLowerCase().includes('עסק') || selectedText.toLowerCase().includes('חברה')) {
+                companyField.classList.add('show');
+                companyNameInput.required = true;
+            } else {
+                companyField.classList.remove('show');
+                companyNameInput.required = false;
+                companyNameInput.value = '';
+            }
+        });
+
+        // שינוי pipeline
+        pipelineSelect.addEventListener('change', function() {
+            loadStatuses(this.value);
+        });
+
+        // שליחת הטופס
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const contactName = formData.get('contactName');
+            const phone = formData.get('phone') || searchPhoneInput.value; // אם לא מלא, קח מהחיפוש
+            const email = formData.get('email');
+            const clientType = formData.get('clientType');
+            const companyName = formData.get('companyName');
+            const pipelineId = formData.get('pipeline');
+            const statusId = formData.get('status');
+            const note = formData.get('note');
+            
+            // קבלת שם ה-pipeline שנבחר
+            const selectedPipelineOption = pipelineSelect.options[pipelineSelect.selectedIndex];
+            const selectedPipelineName = selectedPipelineOption?.dataset.pipelineName || selectedPipelineOption?.textContent || '';
+            
+            // מציאת enum_id המתאים לשדה pipeline מותאם
+            // אם נבחר enum_id בחיפוש, השתמש בו
+            let pipelineFieldEnumId = selectedPipelineFieldEnumId;
+            if (!pipelineFieldEnumId) {
+                const selectedPipelineOption = pipelineSelect.options[pipelineSelect.selectedIndex];
+                const selectedPipelineName = selectedPipelineOption?.dataset.pipelineName || selectedPipelineOption?.textContent || '';
+                pipelineFieldEnumId = getPipelineFieldEnumId(selectedPipelineName);
+            }
+
+            // בדיקות
+            const selectedClientTypeText = clientTypeSelect.options[clientTypeSelect.selectedIndex]?.textContent || '';
+            if ((selectedClientTypeText.toLowerCase().includes('עסק') || selectedClientTypeText.toLowerCase().includes('חברה')) && !companyName) {
+                showMessage('אנא הזן שם חברה', 'error');
+                return;
+            }
+
+            // הצגת loading
+            loading.classList.add('show');
+            message.classList.remove('success', 'error');
+            submitBtn.disabled = true;
+
+            try {
+                // 1. יצירת איש קשר חדש (רק אם לא נמצא קיים)
+                let contactId = foundContact?.id || null;
+                
+                if (!contactId) {
+                    const contactData = {
+                        name: contactName,
+                        custom_fields_values: [
+                            {
+                                field_code: 'PHONE',
+                                values: [{ value: phone, enum_code: 'WORK' }]
+                            }
+                        ]
+                    };
+
+                    // הוספת אימייל אם יש
+                    if (email) {
+                        contactData.custom_fields_values.push({
+                            field_code: 'EMAIL',
+                            values: [{ value: email, enum_code: 'WORK' }]
+                        });
+                    }
+
+                    // הוספת שדה סוג לקוח (custom field)
+                    if (clientType) {
+                        contactData.custom_fields_values.push({
+                            field_id: CLIENT_TYPE_FIELD_ID,
+                            values: [{ enum_id: parseInt(clientType) }]
+                        });
+                    }
+
+                    // הוספת שדה pipeline מותאם (2094550) - זה שדה של contacts
+                    if (pipelineFieldEnumId) {
+                        contactData.custom_fields_values.push({
+                            field_id: PIPELINE_FIELD_ID,
+                            values: [{ enum_id: parseInt(pipelineFieldEnumId) }]
+                        });
+                    }
+
+                    // הוספת שם חברה אם זה עסקי
+                    if ((selectedClientTypeText.toLowerCase().includes('עסק') || selectedClientTypeText.toLowerCase().includes('חברה')) && companyName) {
+                        contactData.company_name = companyName;
+                    }
+
+                    const contactResponse = await fetch(`${API_BASE}/contacts`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify([contactData])
+                    });
+
+                    if (!contactResponse.ok) {
+                        const errorData = await contactResponse.json();
+                        throw new Error(errorData.detail || 'שגיאה ביצירת איש קשר');
+                    }
+
+                    const contactResult = await contactResponse.json();
+                    contactId = contactResult._embedded?.contacts?.[0]?.id;
+
+                    if (!contactId) {
+                        throw new Error('לא ניתן לקבל ID של איש קשר');
+                    }
+                    
+                } else {
+                    
+                    // עדכון איש קשר קיים - הוספת שדות חסרים
+                    const updateContactData = {
+                        custom_fields_values: []
+                    };
+                    
+                    // הוספת אימייל אם יש
+                    if (email) {
+                        updateContactData.custom_fields_values.push({
+                            field_code: 'EMAIL',
+                            values: [{ value: email, enum_code: 'WORK' }]
+                        });
+                    }
+                    
+                    // הוספת שדה סוג לקוח אם יש
+                    if (clientType) {
+                        updateContactData.custom_fields_values.push({
+                            field_id: CLIENT_TYPE_FIELD_ID,
+                            values: [{ enum_id: parseInt(clientType) }]
+                        });
+                    }
+                    
+                    // הוספת שדה pipeline מותאם אם יש
+                    if (pipelineFieldEnumId) {
+                        updateContactData.custom_fields_values.push({
+                            field_id: PIPELINE_FIELD_ID,
+                            values: [{ enum_id: parseInt(pipelineFieldEnumId) }]
+                        });
+                    }
+                    
+                    // עדכון איש קשר רק אם יש שדות לעדכן
+                    if (updateContactData.custom_fields_values.length > 0 || email) {
+                        try {
+                            const updateContactResponse = await fetch(`${API_BASE}/contacts/${contactId}`, {
+                                method: 'PATCH',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify(updateContactData)
+                            });
+                            
+                            // עודכן איש קשר קיים
+                        } catch (updateError) {
+                            // שגיאה בעדכון איש קשר (לא קריטי)
+                        }
+                    }
+                }
+
+                // 2. יצירת ליד
+                const isBusiness = selectedClientTypeText.toLowerCase().includes('עסק') || selectedClientTypeText.toLowerCase().includes('חברה');
+                const leadName = (isBusiness && companyName) ? companyName : contactName;
+                if (!leadName || leadName.trim() === '') {
+                    throw new Error('שם הליד לא יכול להיות ריק');
+                }
+
+                const leadData = {
+                    name: leadName.trim(),
+                    status_id: parseInt(statusId),
+                    pipeline_id: parseInt(pipelineId),
+                    _embedded: {
+                        contacts: [
+                            {
+                                id: parseInt(contactId),
+                                is_main: true
+                            }
+                        ]
+                    }
+                };
+
+                const leadResponse = await fetch(`${API_BASE}/leads`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify([leadData])
+                });
+
+                if (!leadResponse.ok) {
+                    const errorData = await leadResponse.json();
+                    console.error('Lead creation error:', errorData);
+                    const errorMessage = errorData.detail || errorData.error || errorData.title || 'שגיאה ביצירת ליד';
+                    throw new Error(errorMessage);
+                }
+
+                const leadResult = await leadResponse.json();
+                const leadId = leadResult._embedded?.leads?.[0]?.id;
+
+                // 3. הוספת הערה (Note) אם יש
+                if (note && note.trim()) {
+                    try {
+                        const notePayload = [{
+                            entity_id: parseInt(leadId),
+                            note_type: 'common',
+                            text: note.trim()
+                        }];
+                        
+                        await fetch(`${API_BASE}/leads/notes`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(notePayload)
+                        });
+                    } catch (noteError) {
+                        // שגיאה בהוספת הערה - לא קריטי
+                    }
+                }
+
+                const leadUrl = `https://${SUBDOMAIN}.kommo.com/leads/detail/${leadId}`;
+                showMessage(`✅ הליד נוצר בהצלחה! ID: ${leadId}<br><a href="${leadUrl}" target="_blank">🔗 פתח ליד ב-Kommo</a>`, 'success');
+                form.reset();
+                companyField.classList.remove('show');
+                companyNameInput.required = false;
+                statusSelect.disabled = true;
+                statusSelect.innerHTML = '<option value="">בחר pipeline קודם</option>';
+
+            } catch (error) {
+                console.error('שגיאה:', error);
+                showMessage(`❌ שגיאה: ${error.message}`, 'error');
+            } finally {
+                loading.classList.remove('show');
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showMessage(text, type) {
+            // אם הטקסט מכיל HTML, השתמש ב-innerHTML
+            if (text.includes('<') || text.includes('&lt;')) {
+                message.innerHTML = text;
+            } else {
+                message.textContent = text;
+            }
+            message.className = `message ${type}`;
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.classList.remove('success', 'error');
+            }, 10000); // 10 שניות במקום 5 כדי שיהיה זמן ללחוץ על הלינק
+        }
+
+        // טעינה ראשונית
+        loadPipelines();
+        loadPipelineFieldOptions();
+        loadClientTypeOptions();
+    </script>
+</body>
+</html>
