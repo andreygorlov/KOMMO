@@ -1,0 +1,683 @@
+/* Kommo Senzey Search - Main Styles */
+* {
+    box-sizing: border-box;
+}
+
+.kommo-senzey-search-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    direction: rtl;
+}
+
+.kommo-senzey-search-title {
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+.kommo-senzey-search-form {
+    margin-bottom: 30px;
+}
+
+.kommo-senzey-form-group {
+    margin-bottom: 25px;
+}
+
+.kommo-form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+.kommo-form-row .kommo-senzey-form-group {
+    flex: 1;
+    margin-bottom: 25px;
+}
+
+.kommo-field-company {
+    width: 100%;
+}
+
+.kommo-senzey-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.kommo-senzey-phone-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: right;
+    background: #fff;
+}
+
+.kommo-senzey-phone-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.kommo-senzey-phone-input.kommo-email-invalid {
+    border-color: #dc3545;
+}
+.kommo-senzey-phone-input.kommo-email-invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
+.kommo-email-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 4px;
+}
+.kommo-email-error:empty {
+    display: none;
+}
+
+.kommo-senzey-phone-input:disabled,
+.kommo-senzey-phone-input[disabled] {
+    background: #f5f5f5;
+    cursor: not-allowed;
+    opacity: 0.6;
+    color: #999;
+}
+
+.kommo-senzey-phone-input[readonly],
+.kommo-senzey-phone-input[readonly="readonly"] {
+    background: #f5f5f5 !important;
+    cursor: not-allowed;
+    color: #999 !important;
+    opacity: 0.8;
+}
+
+.kommo-senzey-search-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kommo-senzey-search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.kommo-senzey-search-btn:active {
+    transform: translateY(0);
+}
+
+.kommo-senzey-search-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#kommo-unified-message,
+#kommo-add-message {
+    margin-bottom: 20px;
+}
+
+#kommo-unified-message .error,
+#kommo-add-message .error {
+    background: #fee;
+    color: #c33;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #fcc;
+}
+
+#kommo-unified-message .success,
+#kommo-add-message .success {
+    background: #efe;
+    color: #3c3;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #cfc;
+}
+
+.kommo-stage {
+    min-height: 120px;
+}
+.kommo-stage-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.kommo-stage-actions .kommo-senzey-search-btn {
+    width: auto;
+}
+.kommo-senzey-results {
+    margin-top: 30px;
+}
+
+.kommo-message {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.kommo-message.error {
+    background: #fee;
+    color: #c33;
+    border: 1px solid #fcc;
+}
+
+.kommo-message.success {
+    background: #efe;
+    color: #3c3;
+    border: 1px solid #cfc;
+}
+
+.kommo-message.info {
+    background: #e7f3ff;
+    color: #0066cc;
+    border: 1px solid #b3d9ff;
+}
+
+.contact-found {
+    background: #d4edda;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.contact-found h3 {
+    margin-bottom: 10px;
+    color: #155724;
+}
+
+.leads-list {
+    margin: 20px 0;
+}
+
+.select-action {
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s;
+}
+
+.select-action:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.select-action strong {
+    font-size: 16px;
+    color: #333;
+}
+
+.select-action strong:first-child {
+    display: block;
+    margin-bottom: 6px;
+    margin-top: 0;
+}
+
+.select-action strong:not(:first-child) {
+    display: block;
+    margin: 8px 0 6px 0;
+}
+
+.leads-item {
+    margin: 8px 0;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.leads-item:last-child {
+    border-bottom: none;
+}
+
+.lead-status-info {
+    margin-top: 10px;
+    margin-right: 0;
+    color: #0d6efd;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.kommo-create-lead-btn {
+    padding: 8px 16px;
+    background: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 8px;
+    transition: all 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.kommo-create-lead-btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.kommo-open-lead-btn,
+.kommo-waiting-response-btn {
+    padding: 8px 16px;
+    background: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 0;
+    transition: all 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.kommo-open-lead-btn:hover,
+.kommo-waiting-response-btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.kommo-create-contact-lead-btn {
+    padding: 8px 16px;
+    background: #667eea;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 8px;
+    transition: all 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.kommo-create-contact-lead-btn:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+.kommo-update-lead-btn {
+    padding: 8px 16px;
+    background: #ffc107;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 0;
+    transition: all 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.kommo-update-lead-btn:hover {
+    background: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+}
+
+.kommo-senzey-whatsapp-link {
+    display: inline-block;
+    padding: 12px 24px;
+    margin-bottom: 20px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.kommo-senzey-whatsapp-link:hover {
+    background: #20ba5a;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(37, 211, 102, 0.3);
+}
+
+textarea.kommo-senzey-phone-input {
+    resize: vertical;
+    min-height: 100px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .kommo-senzey-search-container {
+        padding: 15px;
+    }
+    
+    .kommo-senzey-search-title {
+        font-size: 24px;
+    }
+    
+    .kommo-form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .kommo-form-row .kommo-senzey-form-group {
+        margin-bottom: 25px;
+    }
+}
+
+/* Kommo Senzey Search - Settings */
+.kommo-settings-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f8f9fa;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+.kommo-settings-btn:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+.kommo-settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.15);
+    z-index: 9999;
+}
+.kommo-settings-popup {
+    position: fixed;
+    top: 48px;
+    left: 0;
+    z-index: 10000;
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 380px;
+    max-height: 85vh;
+    overflow: auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    border: 1px solid #e0e0e0;
+}
+.kommo-settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+}
+.kommo-settings-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+.kommo-settings-close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: #666;
+}
+.kommo-settings-close:hover {
+    color: #000;
+}
+.kommo-settings-body {
+    padding: 20px;
+}
+.kommo-settings-desc {
+    margin: 0 0 16px;
+    font-size: 0.9em;
+    color: #666;
+}
+.kommo-settings-group {
+    margin-bottom: 18px;
+}
+.kommo-settings-group > label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.kommo-settings-pipelines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+.kommo-settings-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: normal;
+}
+.kommo-settings-group small {
+    display: block;
+    margin-top: 6px;
+    color: #666;
+    font-size: 0.85em;
+}
+.kommo-settings-group select {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+.kommo-settings-footer {
+    display: flex;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid #eee;
+}
+.kommo-settings-save {
+    flex: 1;
+}
+.kommo-settings-cancel {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+.kommo-settings-cancel:hover {
+    background: #f8f9fa;
+}
+
+/* Search History Styles */
+.kommo-phone-input-wrapper {
+    position: relative;
+}
+
+.kommo-search-history-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    margin-top: 4px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+}
+
+.kommo-history-header {
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+    text-align: right;
+    border-radius: 8px 8px 0 0;
+}
+
+.kommo-history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.kommo-history-list li {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.kommo-history-list li:last-child {
+    border-bottom: none;
+}
+
+.kommo-history-item {
+    width: 100%;
+    padding: 10px 15px;
+    background: #fff;
+    border: none;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: right;
+    display: block;
+    text-decoration: none;
+}
+
+.kommo-history-item:hover {
+    background: #f0f4ff;
+    color: #667eea;
+}
+
+.kommo-history-item:active {
+    background: #e0e8ff;
+}
+
+/* Search Progress Styles */
+.kommo-search-progress {
+    padding: 30px;
+    text-align: center;
+}
+
+.kommo-progress-bar-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 15px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.kommo-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+.kommo-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.kommo-progress-text {
+    color: #666;
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* Form Buttons Container */
+.kommo-form-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.kommo-form-buttons .kommo-senzey-search-btn {
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 12px 30px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+

@@ -320,9 +320,52 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-item {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
     </style>
 </head>
 <body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-item active">➕ הוספת ליד חדש</a>
+            <a href="search-client.html" class="nav-item">🔍 חיפוש לקוח סנזיי</a>
+        </div>
+    </nav>
     <div class="container">
         <h1>➕ הוספת ליד חדש ל-Kommo</h1>
         
@@ -341,7 +384,7 @@
         <form id="leadForm" style="display: none;">
             <button type="button" id="backBtn" class="back-btn-top" onclick="goBackToSearch()">← חזור לחיפוש</button>
             <div class="form-group">
-                <label for="pipeline">Pipeline *</label>
+                <label for="pipeline">וואטסאפ</label>
                 <select id="pipeline" name="pipeline" required>
                     <option value="">טוען pipelines...</option>
                 </select>
@@ -355,8 +398,8 @@
             </div>
 
             <div class="form-group">
-                <label for="contactName">שם איש קשר *</label>
-                <input type="text" id="contactName" name="contactName" required placeholder="לדוגמה: יוחנן כהן">
+                <label for="contactName">שם איש קשר</label>
+                <input type="text" id="contactName" name="contactName" placeholder="לדוגמה: יוחנן כהן">
             </div>
 
             <div class="form-group">
@@ -377,12 +420,12 @@
             </div>
 
             <div class="form-group company-field" id="companyField">
-                <label for="companyName">שם חברה *</label>
+                <label for="companyName">שם חברה</label>
                 <input type="text" id="companyName" name="companyName" placeholder="שם החברה">
             </div>
 
             <div class="form-group">
-                <label for="note">הערה (Note)</label>
+                <label for="note">הערה</label>
                 <textarea id="note" name="note" rows="4" placeholder="הערה שתתווסף לליד" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; font-size: 14px; resize: vertical;"></textarea>
             </div>
 
@@ -1225,7 +1268,6 @@
                             // הצג שם חברה בכל סוג לקוח חוץ מפרטי
                             if (!selectedText.toLowerCase().includes('פרטי')) {
                                 companyField.classList.add('show');
-                                companyNameInput.required = true;
                             }
                         } else {
                             setTimeout(setClientTypeValue, 100);
@@ -1340,7 +1382,6 @@
                     const selectedText = clientTypeSelect.options[clientTypeSelect.selectedIndex]?.textContent || '';
                     if (!selectedText.toLowerCase().includes('פרטי')) {
                         companyField.classList.add('show');
-                        companyNameInput.required = true;
                     }
                     console.log('✅ שם החברה מולא בהצלחה:', companyNameToSet);
                 } else {
@@ -1364,7 +1405,6 @@
                             // הצג שם חברה בכל סוג לקוח חוץ מפרטי
                             if (!selectedText.toLowerCase().includes('פרטי')) {
                                 companyField.classList.add('show');
-                                companyNameInput.required = true;
                             }
                         } else {
                             setTimeout(setClientTypeValue, 100);
@@ -1378,7 +1418,6 @@
                     const selectedText = clientTypeSelect.options[clientTypeSelect.selectedIndex]?.textContent || '';
                     if (!selectedText.toLowerCase().includes('פרטי')) {
                         companyField.classList.add('show');
-                        companyNameInput.required = true;
                     }
                 } else {
                     // בדיקה נוספת ב-embedded companies אם יש
@@ -1399,7 +1438,6 @@
                                 const selectedText = clientTypeSelect.options[clientTypeSelect.selectedIndex]?.textContent || '';
                                 if (!selectedText.toLowerCase().includes('פרטי')) {
                                     companyField.classList.add('show');
-                                    companyNameInput.required = true;
                                 }
                                 break;
                             }
@@ -2175,6 +2213,9 @@
             pipelineSelect.disabled = false; // החזרת שדה ה-pipeline להיות פתוח
             foundContact = null;
             selectedPipelineFieldEnumId = null;
+            
+            // עדכון מצב הכפתור
+            updateSearchButtonState();
         };
         
         // ולידציה של מספר טלפון
@@ -2230,16 +2271,16 @@
             searchBtn.disabled = true;
             searchBtn.textContent = '🔍 מחפש...';
             searchResults.style.display = 'none';
-            searchResults.innerHTML = '<div style="padding: 20px; text-align: center; color: #667eea; font-weight: 600;">🔍 מחפש אנשי קשר ולידים...</div>';
+            searchResults.innerHTML = '<div style="padding: 20px; text-align: center; color: #667eea; font-weight: 600;">🔍 מתחיל חיפוש...</div>';
             searchResults.style.display = 'block';
             loading.classList.add('show');
             
             try {
-                // חיפוש כל אנשי הקשר עם אותו מספר טלפון
+                // חיפוש ב-Kommo
                 const contacts = await findAllContactsByPhone(phone);
                 await displaySearchResults(contacts);
             } catch (error) {
-                console.error('שגיאה בחיפוש:', error);
+                console.error('שגיאה כללית בחיפוש:', error);
                 showMessage(`שגיאה בחיפוש: ${error.message}`, 'error');
                 searchResults.innerHTML = `<div style="padding: 20px; text-align: center; color: #dc3545;">❌ שגיאה בחיפוש: ${error.message}</div>`;
             } finally {
@@ -2249,6 +2290,25 @@
             }
         }
         
+        // פונקציה לעדכון מצב הכפתור לפי ולידציה של מספר הטלפון
+        function updateSearchButtonState() {
+            const phone = searchPhoneInput.value.trim();
+            const isValid = isValidPhoneNumber(phone);
+            searchBtn.disabled = !isValid;
+            
+            // הוספת סגנון ויזואלי לכפתור מושבת
+            if (!isValid) {
+                searchBtn.style.opacity = '0.6';
+                searchBtn.style.cursor = 'not-allowed';
+            } else {
+                searchBtn.style.opacity = '1';
+                searchBtn.style.cursor = 'pointer';
+            }
+        }
+        
+        // השבתת הכפתור בהתחלה
+        updateSearchButtonState();
+        
         // חיפוש איש קשר - לחיצה על כפתור
         searchBtn.addEventListener('click', performSearch);
         
@@ -2256,7 +2316,9 @@
         searchPhoneInput.addEventListener('keydown', function(event) {
             if (event.key === 'Enter' || event.keyCode === 13) {
                 event.preventDefault();
-                performSearch();
+                if (!searchBtn.disabled) {
+                    performSearch();
+                }
             }
         });
         
@@ -2303,6 +2365,9 @@
             
             // עדכון הערך
             this.value = value;
+            
+            // עדכון מצב הכפתור לפי ולידציה
+            updateSearchButtonState();
         });
         
         // מניעת הדבקה של טקסט לא תקין
@@ -2348,6 +2413,9 @@
             const currentValue = this.value;
             this.value = currentValue.substring(0, start) + cleanedText + currentValue.substring(end);
             this.setSelectionRange(start + cleanedText.length, start + cleanedText.length);
+            
+            // עדכון מצב הכפתור לפי ולידציה
+            updateSearchButtonState();
         });
 
         // משתנה לשמירת מצב טעינת pipelines
@@ -2476,7 +2544,7 @@
                     return;
                 }
 
-                statusSelect.innerHTML = '<option value="">בחר שלב</option>';
+                statusSelect.innerHTML = '<option value="">בחר נציג</option>';
                 statuses.forEach(status => {
                     // דילוג על שלבים: INCOMING, LOST, WON, מיון פניות (כולל וריאציות)
                     const statusNameUpper = status.name.toUpperCase();
@@ -2598,11 +2666,9 @@
             // הצג שם חברה בכל סוג לקוח חוץ מפרטי
             if (selectedText.toLowerCase().includes('פרטי')) {
                 companyField.classList.remove('show');
-                companyNameInput.required = false;
                 companyNameInput.value = '';
             } else {
                 companyField.classList.add('show');
-                companyNameInput.required = true;
             }
         });
 
@@ -2641,11 +2707,6 @@
 
             // בדיקות
             const selectedClientTypeText = clientTypeSelect.options[clientTypeSelect.selectedIndex]?.textContent || '';
-            // דרוש שם חברה בכל סוג לקוח חוץ מפרטי
-            if (!selectedClientTypeText.toLowerCase().includes('פרטי') && !companyName) {
-                showMessage('אנא הזן שם חברה', 'error');
-                return;
-            }
 
             // הצגת loading
             loading.classList.add('show');
@@ -2878,7 +2939,7 @@
                 const leadResult = await leadResponse.json();
                 const leadId = leadResult._embedded?.leads?.[0]?.id;
 
-                // 3. הוספת הערה (Note) אם יש
+                // 3. הוספת הערה אם יש
                 if (note && note.trim()) {
                     try {
                         const notePayload = [{
@@ -2905,12 +2966,28 @@
                     subdomain = 'plusdesign24';
                 }
                 const leadUrl = `https://${subdomain}.kommo.com/leads/detail/${leadId}`;
-                showMessage(`✅ הליד נוצר בהצלחה! ID: ${leadId}<br><a href="${leadUrl}" target="_blank">🔗 פתח ליד ב-Kommo</a>`, 'success');
-                form.reset();
-                companyField.classList.remove('show');
-                companyNameInput.required = false;
-                statusSelect.disabled = true;
-                statusSelect.innerHTML = '<option value="">בחר pipeline קודם</option>';
+                
+                // הסתרת הטופס והצגת תצוגת הצלחה
+                form.style.display = 'none';
+                searchStep.style.display = 'none';
+                searchResults.style.display = 'none';
+                
+                // יצירת תצוגת הצלחה
+                const successDiv = document.createElement('div');
+                successDiv.id = 'successView';
+                successDiv.style.cssText = 'text-align: center; padding: 40px 20px; background: #f8f9fa; border-radius: 8px; margin: 20px 0;';
+                successDiv.innerHTML = `
+                    <div style="font-size: 48px; margin-bottom: 20px;">✅</div>
+                    <h2 style="color: #28a745; margin-bottom: 20px;">הליד נוצר בהצלחה!</h2>
+                    <p style="margin-bottom: 30px; color: #666;">ID: ${leadId}</p>
+                    <a href="${leadUrl}" target="_blank" style="display: inline-block; padding: 12px 30px; background: #667eea; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; margin-bottom: 20px; font-size: 16px;">🔗 פתח ליד ב-Kommo</a>
+                    <br>
+                    <button type="button" onclick="resetToNewLead()" style="padding: 12px 30px; background: #28a745; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 16px; margin-top: 10px;">➕ הוסף ליד חדש</button>
+                `;
+                
+                // הוספת התצוגה לפני הטופס
+                const container = form.parentElement;
+                container.insertBefore(successDiv, form);
 
             } catch (error) {
                 console.error('שגיאה:', error);
@@ -2934,6 +3011,37 @@
                 message.classList.remove('success', 'error');
             }, 10000); // 10 שניות במקום 5 כדי שיהיה זמן ללחוץ על הלינק
         }
+
+        // פונקציה לאיפוס למצב התחלתי להוספת ליד חדש
+        window.resetToNewLead = function() {
+            // הסרת תצוגת ההצלחה
+            const successView = document.getElementById('successView');
+            if (successView) {
+                successView.remove();
+            }
+            
+            // איפוס הטופס
+            form.reset();
+            form.style.display = 'none';
+            companyField.classList.remove('show');
+            statusSelect.disabled = true;
+            statusSelect.innerHTML = '<option value="">בחר pipeline קודם</option>';
+            
+            // איפוס חיפוש
+            searchPhoneInput.value = '';
+            searchResults.style.display = 'none';
+            searchResults.innerHTML = '';
+            lastSearchResultsHTML = null;
+            window.lastSearchContacts = null;
+            foundContact = null;
+            
+            // חזרה למצב התחלתי - חיפוש
+            searchStep.style.display = 'block';
+            message.style.display = 'none';
+            
+            // עדכון מצב הכפתור
+            updateSearchButtonState();
+        };
 
         // טעינה ראשונית
         loadPipelines();

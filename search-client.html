@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>חיפוש לקוח לפי טלפון - סנזיי</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .search-form {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="tel"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+            text-align: right;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-size: 16px;
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #fcc;
+        }
+
+        .success {
+            background: #efe;
+            color: #3c3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #cfc;
+        }
+
+        .results {
+            margin-top: 30px;
+        }
+
+        .result-item {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .result-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-id {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 18px;
+        }
+
+        .client-type {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .client-type.active {
+            background: #4caf50;
+            color: white;
+        }
+
+        .client-type.potential {
+            background: #ff9800;
+            color: white;
+        }
+
+        .view-link {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .view-link:hover {
+            background: #218838;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 5px rgba(40, 167, 69, 0.3);
+        }
+
+        .view-link:active {
+            transform: translateY(0);
+        }
+
+        .price-offers-link {
+            display: inline-block;
+            background: #17a2b8;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .price-offers-link:hover {
+            background: #138496;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 5px rgba(23, 162, 184, 0.3);
+        }
+
+        .price-offers-link:active {
+            transform: translateY(0);
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-item {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-item">➕ הוספת ליד חדש</a>
+            <a href="search-client.html" class="nav-item active">🔍 חיפוש לקוח סנזיי</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>🔍 חיפוש לקוח לפי מספר טלפון</h1>
+        
+        <div class="search-form">
+            <div class="form-group">
+                <label for="phone">מספר טלפון:</label>
+                <input 
+                    type="tel" 
+                    id="phone" 
+                    placeholder="לדוגמה: 050-1234567 או 0123456789"
+                    autocomplete="tel"
+                >
+            </div>
+            <button class="btn" id="searchBtn" onclick="searchClient()">
+                חפש לקוח
+            </button>
+        </div>
+
+        <div id="message"></div>
+        <div id="results" class="results"></div>
+    </div>
+
+    <script>
+        // Senzey API settings
+        const SENZEY_ACCOUNT = 'plusdesign';
+        const SENZEY_USERNAME = 'plusdesign64327';
+        const SENZEY_PASSWORD = 'Lz2DJyu52Y';
+        const SENZEY_API_BASE = `https://${SENZEY_ACCOUNT}.senzey.com/extapi/client/list.php`;
+
+        // Fallback to proxy if JSONP doesn't work
+        const PROXY_ENDPOINT = '/api/senzey/search';
+
+        // Allow Enter key to trigger search
+        document.getElementById('phone').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchClient();
+            }
+        });
+
+        // JSONP callback counter
+        let jsonpCallbackCounter = 0;
+
+        function searchClient() {
+            const phoneInput = document.getElementById('phone');
+            const phone = phoneInput.value.trim();
+            const searchBtn = document.getElementById('searchBtn');
+            const messageDiv = document.getElementById('message');
+            const resultsDiv = document.getElementById('results');
+
+            // Clear previous results
+            messageDiv.innerHTML = '';
+            resultsDiv.innerHTML = '';
+
+            // Validate input
+            if (!phone) {
+                showMessage('אנא הזן מספר טלפון', 'error');
+                return;
+            }
+
+            // Disable button and show loading
+            searchBtn.disabled = true;
+            searchBtn.textContent = 'מחפש...';
+            resultsDiv.innerHTML = '<div class="loading">🔍 מחפש לקוח...</div>';
+
+            // Try JSONP first
+            tryJSONP(phone, searchBtn, messageDiv, resultsDiv);
+        }
+
+        function tryJSONP(phone, searchBtn, messageDiv, resultsDiv) {
+            // Remove dashes and spaces from phone number
+            const cleanPhone = phone.replace(/[\s-]/g, '');
+
+            // Build URL according to Senzey API documentation format
+            const fields = 'id,name,email1,phone,mobile,address,city,birthday,identify_number,comments,registration_date,user_type';
+            const baseUrl = `${SENZEY_API_BASE}?username=${encodeURIComponent(SENZEY_USERNAME)}&password=${encodeURIComponent(SENZEY_PASSWORD)}&fields=${encodeURIComponent(fields)}&x_phone=${encodeURIComponent(cleanPhone)}&incl_pclient=TRUE`;
+            
+            // Create unique callback name
+            jsonpCallbackCounter++;
+            const callbackName = `senzeyCallback_${Date.now()}_${jsonpCallbackCounter}`;
+            
+            // Set timeout for JSONP (5 seconds)
+            const timeout = setTimeout(() => {
+                cleanupJSONP(callbackName);
+                // Fallback to proxy if JSONP times out
+                console.log('JSONP timeout, trying proxy...');
+                tryProxy(phone, searchBtn, messageDiv, resultsDiv);
+            }, 5000);
+
+            // Create callback function
+            window[callbackName] = function(data) {
+                clearTimeout(timeout);
+                cleanupJSONP(callbackName);
+                
+                // Re-enable button
+                searchBtn.disabled = false;
+                searchBtn.textContent = 'חפש לקוח';
+
+                // Handle response
+                if (data && data.success === 1 && data.data && data.data.length > 0) {
+                    displayResults(data.data);
+                    showMessage(`נמצאו ${data.data.length} לקוח/לקוחות`, 'success');
+                } else if (data && data.success === 0) {
+                    showMessage(data.message || 'לא נמצאו תוצאות', 'error');
+                    resultsDiv.innerHTML = '<div class="no-results">לא נמצאו לקוחות עם מספר טלפון זה</div>';
+                } else {
+                    showMessage('לא נמצאו תוצאות', 'error');
+                    resultsDiv.innerHTML = '<div class="no-results">לא נמצאו לקוחות עם מספר טלפון זה</div>';
+                }
+            };
+
+            // Try JSONP with callback parameter
+            const jsonpUrl = `${baseUrl}&callback=${callbackName}`;
+            console.log('Trying JSONP:', jsonpUrl.replace(SENZEY_PASSWORD, '***'));
+
+            // Create script tag for JSONP
+            const script = document.createElement('script');
+            script.src = jsonpUrl;
+            script.onerror = function() {
+                clearTimeout(timeout);
+                cleanupJSONP(callbackName);
+                console.log('JSONP failed, trying proxy...');
+                // Fallback to proxy
+                tryProxy(phone, searchBtn, messageDiv, resultsDiv);
+            };
+            document.head.appendChild(script);
+        }
+
+        function cleanupJSONP(callbackName) {
+            // Remove script tag
+            const scripts = document.querySelectorAll(`script[src*="${callbackName}"]`);
+            scripts.forEach(script => script.remove());
+            
+            // Clean up callback function after a delay
+            setTimeout(() => {
+                if (window[callbackName]) {
+                    delete window[callbackName];
+                }
+            }, 1000);
+        }
+
+        async function tryProxy(phone, searchBtn, messageDiv, resultsDiv) {
+            try {
+                const url = `${PROXY_ENDPOINT}?phone=${encodeURIComponent(phone)}`;
+                console.log('Trying proxy:', url);
+
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        throw new Error('השרת לא זמין. אנא ודא שהשרת רץ: npm start או node server-lead.js');
+                    }
+                    throw new Error(`שגיאת שרת: ${response.status} ${response.statusText}`);
+                }
+                
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    console.error('Non-JSON response:', text.substring(0, 200));
+                    throw new Error('השרת החזיר תשובה לא תקינה.');
+                }
+                
+                const data = await response.json();
+
+                // Re-enable button
+                searchBtn.disabled = false;
+                searchBtn.textContent = 'חפש לקוח';
+
+                // Handle response
+                if (data.success === 1 && data.data && data.data.length > 0) {
+                    displayResults(data.data);
+                    showMessage(`נמצאו ${data.data.length} לקוח/לקוחות`, 'success');
+                } else if (data.success === 0) {
+                    showMessage(data.message || 'לא נמצאו תוצאות', 'error');
+                    resultsDiv.innerHTML = '<div class="no-results">לא נמצאו לקוחות עם מספר טלפון זה</div>';
+                } else {
+                    showMessage('לא נמצאו תוצאות', 'error');
+                    resultsDiv.innerHTML = '<div class="no-results">לא נמצאו לקוחות עם מספר טלפון זה</div>';
+                }
+            } catch (error) {
+                console.error('Proxy error:', error);
+                searchBtn.disabled = false;
+                searchBtn.textContent = 'חפש לקוח';
+                
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    showMessage('שגיאת חיבור: השרת לא זמין. אנא ודא שהשרת רץ על פורט 3001.', 'error');
+                    resultsDiv.innerHTML = '<div class="no-results">💡 פתח טרמינל והרץ: <code>npm start</code> או <code>node server-lead.js</code></div>';
+                } else {
+                    showMessage('שגיאה בחיפוש: ' + error.message, 'error');
+                    resultsDiv.innerHTML = '';
+                }
+            }
+        }
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="${type}">${text}</div>`;
+        }
+
+        function displayResults(clients) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+
+            const SENZEY_ACCOUNT = 'plusdesign';
+            const SENZEY_CLIENT_URL = `https://${SENZEY_ACCOUNT}.senzey.com/clientsview.php`;
+            const SENZEY_PRICE_OFFERS_URL = `https://${SENZEY_ACCOUNT}.senzey.com/price_offerslist.php`;
+
+            clients.forEach(client => {
+                const clientType = client.user_type === 2 ? 'active' : 'potential';
+                const clientTypeText = client.user_type === 2 ? 'לקוח פעיל' : 'לקוח פוטנציאלי';
+
+                // Build price offers URL with customer ID
+                const priceOffersUrl = `${SENZEY_PRICE_OFFERS_URL}?t=tax_invoices&z_status=IN&z_id=%3D&x_id=&z_invoice_type=%3D&x_invoice_type=&z_income_date=BETWEEN&x_income_date=&y_income_date=&z_customer_id=%3D&x_customer_id=${client.id}&x_contact_person_id=&z_client_name_for_docs=LIKE&x_client_name_for_docs=&z_is_connected_project=%3D&x_is_connected_project=&z_project_id=%3D&x_project_id=&z_manager_id=%3D&x_manager_id=&z_tax_invoice_id=%3D&x_tax_invoice_id=&z_tax_invoice_receipt_id=%3D&x_tax_invoice_receipt_id=&z_deal_invoice_id=%3D&x_deal_invoice_id=&z_work_order_id=%3D&x_work_order_id=&z_sub_title=LIKE&x_sub_title=&z_receipt_num=LIKE&x_receipt_num=&z_agent_id=%3D&x_agent_id=&z_signed_by=%3D&x_signed_by=&z_client_opener=%3D&x_client_opener=&z_sum_excl_vat=BETWEEN&x_sum_excl_vat=&y_sum_excl_vat=&z_sum_incl_vat=BETWEEN&x_sum_incl_vat=&y_sum_incl_vat=&z_comments=LIKE&x_comments=&x_item_id=&z_copy_num=%3D&x_copy_num=&z_email_sent=%3D&x_email_sent=&z_client_is_signed=%3D&x_client_is_signed=&z_canceled=%3D&x_canceled=&z_paid=%3D&x_paid=&z_doc_head=%3D&x_doc_head=&Submit=%D7%97%D7%99%D7%A4%D7%95%D7%A9`;
+
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                resultItem.innerHTML = `
+                    <div class="result-header">
+                        <div>
+                            <span class="client-type ${clientType}">${clientTypeText}</span>
+                            <span class="result-name">${client.name || 'ללא שם'}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <a href="${SENZEY_CLIENT_URL}?id=${client.id}" target="_blank" class="view-link">
+                                👁️ צפה בלקוח
+                            </a>
+                            <a href="${priceOffersUrl}" target="_blank" class="price-offers-link">
+                                💰 הצעות מחיר
+                            </a>
+                            <span class="result-id">מזהה: ${client.id}</span>
+                        </div>
+                    </div>
+                    <div class="result-details">
+                        ${client.phone ? `
+                            <div class="detail-item">
+                                <span class="detail-label">טלפון</span>
+                                <span class="detail-value">${client.phone}</span>
+                            </div>
+                        ` : ''}
+                        ${client.mobile ? `
+                            <div class="detail-item">
+                                <span class="detail-label">נייד</span>
+                                <span class="detail-value">${client.mobile}</span>
+                            </div>
+                        ` : ''}
+                        ${client.email1 ? `
+                            <div class="detail-item">
+                                <span class="detail-label">אימייל</span>
+                                <span class="detail-value">${client.email1}</span>
+                            </div>
+                        ` : ''}
+                        ${client.address ? `
+                            <div class="detail-item">
+                                <span class="detail-label">כתובת</span>
+                                <span class="detail-value">${client.address}</span>
+                            </div>
+                        ` : ''}
+                        ${client.city ? `
+                            <div class="detail-item">
+                                <span class="detail-label">עיר</span>
+                                <span class="detail-value">${client.city}</span>
+                            </div>
+                        ` : ''}
+                        ${client.identify_number ? `
+                            <div class="detail-item">
+                                <span class="detail-label">תעודת זהות</span>
+                                <span class="detail-value">${client.identify_number}</span>
+                            </div>
+                        ` : ''}
+                        ${client.birthday ? `
+                            <div class="detail-item">
+                                <span class="detail-label">תאריך לידה</span>
+                                <span class="detail-value">${client.birthday}</span>
+                            </div>
+                        ` : ''}
+                        ${client.registration_date ? `
+                            <div class="detail-item">
+                                <span class="detail-label">תאריך רישום</span>
+                                <span class="detail-value">${client.registration_date}</span>
+                            </div>
+                        ` : ''}
+                        ${client.comments ? `
+                            <div class="detail-item" style="grid-column: 1 / -1;">
+                                <span class="detail-label">הערות</span>
+                                <span class="detail-value">${client.comments}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+
+                resultsDiv.appendChild(resultItem);
+            });
+        }
+    </script>
+</body>
+</html>
